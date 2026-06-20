@@ -1,10 +1,12 @@
-TEX = main.tex
-PDF = main.pdf
+TEX = dokumentation.tex
+PDF = dokumentation.pdf
 LATEXMK = latexmk
+
+.PHONY: all clean distclean open
 
 all: $(PDF)
 
-$(PDF): $(TEX) praktikums-bericht.tex latex.tex linkedlist.tex neo4j.tex makefile.tex
+$(PDF): $(wildcard *.tex)
 	$(LATEXMK) -pdf -interaction=nonstopmode -file-line-error $(TEX)
 
 clean:
