@@ -51,66 +51,48 @@ um aus den Repos einen sauberen Graphen zu machen, der später im Frontend lande
 Dieses Script filtert gültige UUIDs und speichert alle relevanten STEMgraph-Challenges lokal ab.
 Es legt die Repositories unter einem gemeinsamen Ordner (\texttt{.challenges}) ab,
 damit ich mit dem Script \texttt{export\_graph\_data.sh} die benötigten Daten extrahieren kann und im Frontend bereitstelle.
-Wichtig ist für mich hier, dass das Script reproduzierbar arbeitet: --------
-es bricht sauber ab, wenn etwas fehlt, und es ist klar dokumentiert, 
-in welcher Reihenfolge die Befehle laufen. 
-Die Kommentare im Script sind bewusst so geschrieben, dass ich später noch weiß, 
-was ich mir dabei gedacht habe.%
-------
+Wichtig ist für mich hier, dass das Script reproduzierbar arbeitet um das klonen und das aktualisieren so automatisch wie möglich zu gestalten, es:\\
+Holt alle Challenge Repos, filtert gültige UUIDs, prüft durch ein \texttt{VISITED} Array ob schon mal verarbeitet, klont alle Repos und falls vorhanden aktualisiert sie auch, prüft ob README vorhanden ist um denn JSON Kommentar zu extrahieren um alle gültigen UUIDs Rekursiv nach den Abhängigkeiten zuverarbeiten, 
+
 \subsubsection{\texttt{get\_rekursiv\_challenges.sh}}
 
-Das rekursive Script geht einen Schritt weiter. 
 Hier geht es nicht mehr nur darum, eine Liste von Repos zu klonen, 
-sondern die Abhängigkeiten wirklich als Graph zu denken. 
+sondern die Abhängigkeiten wirklich als Graph zu denken.
 Ausgehend von einer Start-Challenge schaue ich mir die Metadaten im Repository an, 
-lese das Feld \texttt{dependson} aus und rufe mich für jede dieser IDs wieder selbst auf.%
-
+lese das Feld \texttt{depends\_on} aus und rufe mich für jede dieser UUIDs wieder selbst auf.
 Damit ich dabei nicht in einer Endlosschleife lande oder dieselben Repos mehrfach hole, 
-arbeite ich mit einer \emph{Visited}-Liste. 
-Alle bereits besuchten IDs werden dort abgelegt, und bevor ich eine Challenge erneut hole, 
-prüfe ich erst, ob sie nicht schon einmal verarbeitet wurde. 
-Genau diese Logik ist später auch für Neo4j und das Frontend wichtig, 
-weil dort auch keine doppelten Knoten oder Kanten entstehen sollen.%
+arbeite ich mit einer \emph{VISITED}-Arrayliste in der ich prüfe ob die UUIDs, 
+schon mal verarbeitet wurde falls nicht, wird sie dort zwischen gespeichert.
+\texttt{get\_all\_challenges.sh} ist quasi die Basis, nur dass sie die \texttt{depends\_on} auslesen und alle UUIDs rekursiv nachverfolgt und alle Abhängigen Repos klont und aktualisiert.
+Genau diese Logik ist später auch für die Graphdatenbank Neo4j und das Frontendgerüst wichtig, weil dort auch keine doppelungen entstehen sollen für Nutzerfreundliche Bedienung und übersichtlichem Code.
 
 \subsubsection{\texttt{get\_subgraph\_challenges.sh}}
 
-Mit dem Subgraph-Script berechne ich einen Pfad zwischen zwei Challenges. 
-Dafür baue ich aus den lokalen Repositories zunächst einen Graphen im Speicher auf: 
-aus den JSON-Kommentaren in den \texttt{README.md}-Dateien hole ich mir 
-die \texttt{id}, das \texttt{teaches}-Feld, die \texttt{keywords} und vor allem \texttt{dependson}.%
-
-Aus diesen Informationen entsteht eine Adjazenzliste, also eine Zuordnung von 
-``Quelle-Challenge'' zu ihren direkten Nachfolgern. 
-Mit einer Breitensuche (BFS) finde ich dann einen Pfad vom Startknoten zum Zielknoten. 
-Das Script gibt mir nicht nur die IDs zurück, sondern auch eine gut lesbare Liste mit Markern 
-(\emph{START}, \emph{ZIEL}, \emph{Step~1}, \emph{Step~2}~\dots) und den lokalen Pfaden zu den Repos. 
-So kann ich direkt sehen, welche Challenge-Reihenfolge ein sinnvoller Lernpfad ist und welche Repositories 
-dafür konkret gebraucht werden.%
+Mit dem Subgraph-Script berechne ich einen Pfad bzw. die UUIDs eines Teilgraphen zwischen zwei Challenges. 
+Dafür baue ich aus den lokalen Repositories zunächst einen Graphen im Speicher auf.
+Aus den JSON-Kommentaren in den \texttt{README.md}-Dateien hole ich mir die \texttt{id}, das 
+\texttt{teaches}-Feld, die \texttt{keywords} und vor allem \texttt{depends\_on}.\\
+Aus diesen Informationen entsteht eine Adjazenzliste, also eine Zuordnung von ``Quelle-Challenge'' zu ihren direkten Nachfolgern. Mit einer Breitensuche (BFS) finde ich dann einen Pfad vom Startknoten zum Zielknoten. 
+Das Script gibt mir nicht nur die UUIDs zurück, sondern auch eine gut lesbare Liste mit Markern (\texttt{\emph{START}, \emph{ZIEL}, \emph{Step~1}, \emph{Step~2}~\dots)} und den lokalen Pfaden zu den Repos.\\
+So kann ich direkt sehen, welche Challenge-Reihenfolge ein sinnvoller Lernpfad ist, welche Repositories dafür konkret gebraucht werden oder ob ich erst noch andere Challenges bearbeiten muss.
 
 \subsection{Rolle von LaTeX, Makefile und Git im aktuellen Stand}
 
 LaTeX und das Makefile sind für diesen Teil vor allem Infrastruktur. 
-Die eigentliche Arbeit passiert in Git und in den Bash-Skripten, aber ohne eine saubere Build-Umgebung 
-wäre das alles schwer nachvollziehbar.%
-
-Über die \texttt{.gitignore} halte ich das Repository schlank und vermeide LaTeX-Hilfsdateien im Commit. 
-Der GitHub-Workflow kompiliert meinen Bericht bei jedem annotierten Tag automatisch und hängt die PDF an ein Release. 
-Damit kann ich meinem Betreuer immer genau sagen, welcher Stand zu welcher Version gehört, 
-und ich muss die PDF nicht jedes Mal von Hand bauen und hochladen.%
-
-Für mich ist das der erste abgeschlossene Baustein im Praktikum: 
+Die eigentliche Arbeit passiert in Git und in den Bash-Skripten, aber ohne eine saubere Build-Umgebung wäre das alles schwer nachvollziehbar.\\
+Damit kann ich mein Bericht oder meiner Dokumentation immer genau sagen, welcher Stand zu welcher Version gehört und ich muss die PDF nicht jedes Mal von Hand bauen.\\
+Für mich ist das der erste abgeschlossene Baustein im Praktikum:\\
 ein kleines, aber vollständiges Mini-Projekt mit klarer Struktur, 
-Skripten, Automatisierung und Git-Strategie.%
+Skripten für die Automatisierung und eine Git-Strategie.
 
 \subsection{Zwischenfazit}
 
 Bis hierhin habe ich gelernt, wie ich
 \begin{itemize}
-    \item ein LaTeX-Projekt so aufsetze, dass es IHK-tauglich ist,
-    \item mit \texttt{.gitignore}, Tags und Releases sauber mit Git arbeite,
-    \item und wie ich mit Bash-Skripten aus Repositories einen Graphen aus Challenges, Abhängigkeiten und Pfaden aufbaue.
+    \item ein LaTeX-Projekt mit Makefiles so aufsetze, dass es IHK-tauglich ist,
+    \item mit \texttt{.gitignore}, Tags und Releases sauber mit Git arbeite um zu alten Versionen zurückzukehren und automatisch PDFs zu bauen,
+    \item mit Bash-Skripten aus Repositories einen Graphen aus Challenges, Abhängigkeiten und Pfaden aufbaue wenn Metadaten vorhanden sind.
 \end{itemize}
-
 Das ist kein fertiges STEMgraph-Frontend, aber es ist eine stabile Grundlage. 
 Der nächste Schritt wird sein, die erzeugten Graph-Daten in Neo4j zu bringen und 
-ein Frontend zu bauen, das die Lernpfade und Abhängigkeiten sichtbar macht.%
+ein Frontend zu bauen, das die Lernpfade und Abhängigkeiten sichtbar macht.
