@@ -11,7 +11,7 @@
 \usepackage{fancyhdr}
 \usepackage{graphicx}
 \usepackage{geometry}
-\geometry{a4paper, top=3cm, bottom=2cm, left=3cm, right=3cm} % mehr Platz oben für Kopfzeile
+\geometry{a4paper, top=3cm, bottom=2cm, left=2cm, right=2cm} % mehr Platz oben für Kopfzeile
 \usepackage{setspace}
 \onehalfspacing % 1,5 facher Zeilenabstand (Standard IHK)
 
@@ -44,52 +44,64 @@
 
 % --- Titelseite ohne Kopf- und Fußzeile ---
 \begin{titlepage}
-\newgeometry{top=1cm,bottom=2.5cm,left=3cm,right=3cm} % NEU: eigene Ränder NUR für die Titelseite
+\newgeometry{top=1cm,bottom=2.5cm,left=2cm,right=2cm} % NEU: eigene Ränder NUR für die Titelseite
 \thispagestyle{empty}
 \centering
 
 \vspace*{\fill} % Start vertikale Zentrierung
 
-% 1. IHK Logo oben mittig
-\includegraphics[width=6.5cm]{Bilder/IHKRuhr_Logo.png} \\ % Höhe/Breite bei Bedarf anpassbar
-\vspace{-1.2cm}
+% IHK Logo oben mittig
+\includegraphics[width=13.5cm]{Bilder/IHKRuhr_Logo.png} \\ % Höhe/Breite bei Bedarf anpassbar
+\vspace{0.4cm}
 
-% 2. Art der Prüfung und Beruf
+% Art der Prüfung und Beruf
 {\Large \textbf{Abschlussprüfung Winter 2026}} \\ 
-\vspace{0.5cm}
-{\large Fachinformatiker für Anwendungsentwicklung} \\
-\vspace{0.8cm}
+\vspace{1.7cm}
 
-% 3. Art des Dokuments
-{\Large Dokumentation zur betrieblichen Projektarbeit} \\
-\vspace{1.5cm}
 
-% 4. Projekttitel
+% Projekttitel
+{\LARGE \underline{Thema der Projektdokumentation:}} \\ 
+\vspace{0.9cm}
 {\LARGE \textbf{STEMgraph}} \\ 
-\vspace{1cm}
-{\Large \textbf{Automatisierte Abhängigkeitsauflösung von Lern-Repositories mittels Bash und Git}} \\ 
+\vspace{0.5cm}
+{\Large {Automatisierte Abhängigkeitsauflösung von Lern-Repositories mittels Bash und Git}} \\
 \vspace{1.5cm}
 
-% 5. Abgabedatum
-{\large Abgabedatum: Essen, den TT.MM.JJJJ} \\
-\vspace{1.2cm}
+% Abgabedatum
+{\Large Abgabedatum:} \\
+\vspace{0.2cm}
+{\large Essen, den TT.MM.JJJJ} \\
+\vspace{2.2cm}
 
-% 6. Persönliche Daten
-{\large \textbf{Prüfungsbewerber:}} \\
-Tejani Ken Awudu Mohammed \\
+% Persönliche Daten und Betriebe in drei Spalten
+\begin{tabular}{p{0.31\textwidth} | p{0.31\textwidth} | p{0.31\textwidth}}
+\centering \textbf{\large Prüfungsbewerber:} &
+\centering \textbf{\large Praktikumsbetrieb:} &
+\centering \textbf{\large Ausbildungsbetrieb:} \tabularnewline[0.3cm]
+
+\centering
+Tejani Ken \\
+Awudu Mohammed \\
 Hauptstraße 67 \\
 45879 Gelsenkirchen \\
-\vspace{1.2cm}
-
-% 7. Betriebsdaten
-{\large \textbf{Ausbildungsbetrieb:}} \\
+&
+\centering
 Auto-Intern GmbH \\
 Gebäude B/29, Hernerstr. 299 \\
 44809 Bochum \\
-\vspace{1cm}
-
-% 8. Betriebslogo
-\includegraphics[width=7cm]{Bilder/AutoInternLogo.png} 
+Stephan Bökelmann \\
+0234 5866422 \\[0.4cm]
+\includegraphics[width=4cm]{Bilder/AutoInternLogo.png} 
+&
+\centering
+GFN Essen GmbH \\
+Hollestraße 7A \\
+45127 Essen \\
+Wiebke Weuster \\
+0201 56053988\\[0.3cm]
+\includegraphics[width=2cm]{Bilder/GFN_Logo.png} 
+\tabularnewline
+\end{tabular}
 
 \vspace*{\fill} % Ende vertikale Zentrierung
 
@@ -100,9 +112,6 @@ Gebäude B/29, Hernerstr. 299 \\
 \tableofcontents
 \clearpage
 
-\input{aktueller-stand.tex}
-\clearpage
-
 \input{einleitung.tex}
 
 % \input{analyse.tex}
@@ -110,5 +119,8 @@ Gebäude B/29, Hernerstr. 299 \\
 % \input{realisierung.tex}
 % \input{tests.tex}
 % \input{fazit.tex}
+\newpage
+\appendix
+\input{anhang.tex}
 
 \end{document}
