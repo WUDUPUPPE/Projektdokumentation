@@ -13,6 +13,9 @@
 \usepackage{geometry}
 \geometry{a4paper, top=3cm, bottom=2cm, left=2cm, right=2cm} % mehr Platz oben für Kopfzeile
 \usepackage{setspace}
+\usepackage{tabularx}
+\usepackage{array} 
+\usepackage{enumitem}
 \onehalfspacing % 1,5 facher Zeilenabstand (Standard IHK)
 
 % --- Kopf- und Fußzeilen einrichten (gilt für alle Seiten außer Titelseite) ---
@@ -22,7 +25,7 @@
 % Kopfzeile
 \fancyhead[L]{%
   \textbf{\MakeUppercase{STEMgraph}}\\
-  Automatisierte Abhängigkeitsauflösung von Lern-Repositories mittels Bash und Git%
+API-gestützten Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern-Repositories
 }
 \fancyhead[R]{%
   \raisebox{1\height}{\includegraphics[height=0.47cm]{Bilder/AutoInternLogo.png}}%
@@ -52,26 +55,25 @@
 
 % IHK Logo oben mittig
 \includegraphics[width=13.5cm]{Bilder/IHKRuhr_Logo.png} \\ % Höhe/Breite bei Bedarf anpassbar
-\vspace{0.4cm}
+\vspace{0.5cm}
 
-% Art der Prüfung und Beruf
+% Art der Prüfung, Beruf und Abgabedatum
 {\Large \textbf{Abschlussprüfung Winter 2026}} \\ 
-\vspace{1.7cm}
-
+\vspace{0.7cm}
+{\large {Fachinformatiker für Anwendungsentwicklung}} \\ 
+\vspace{1cm}
+{\Large Abgabedatum:} \\
+\vspace{0.4cm}
+{\large Essen, den TT.MM.JJJJ} \\
+\vspace{2cm}
 
 % Projekttitel
 {\LARGE \underline{Thema der Projektdokumentation:}} \\ 
 \vspace{0.9cm}
 {\LARGE \textbf{STEMgraph}} \\ 
 \vspace{0.5cm}
-{\Large {Automatisierte Abhängigkeitsauflösung von Lern-Repositories mittels Bash und Git}} \\
-\vspace{1.5cm}
-
-% Abgabedatum
-{\Large Abgabedatum:} \\
-\vspace{0.2cm}
-{\large Essen, den TT.MM.JJJJ} \\
-\vspace{2.2cm}
+{\Large {Entwicklung einer API-gestützten Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern-Repositories}} \\
+\vspace{2.5cm}
 
 % Persönliche Daten und Betriebe in drei Spalten
 \begin{tabular}{p{0.31\textwidth} | p{0.31\textwidth} | p{0.31\textwidth}}
@@ -113,12 +115,8 @@ Wiebke Weuster \\
 \clearpage
 
 \input{einleitung.tex}
+\input{projekplanung.tex}
 
-% \input{analyse.tex}
-% \input{planung.tex}
-% \input{realisierung.tex}
-% \input{tests.tex}
-% \input{fazit.tex}
 \newpage
 \appendix
 \input{anhang.tex}

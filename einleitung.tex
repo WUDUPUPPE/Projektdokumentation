@@ -1,1 +1,96 @@
 \section{EINLEITUNG}
+
+\subsection{Unternehmens- und Projektumfeld}
+STEMgraph ist ein firmeninternes Open-Source-Projekt der Auto-Intern GmbH.
+Als Teil der AI-Gruppe deckt Auto-Intern über die Tochtergesellschaften wie die die skAInet auch die Auftragsentwicklung von Mikrocontrollern für Industrie und Forschung ab.
+\\\\
+Das Projekt bereitet technische Lerninhalte aus den Bereichen Science, Technology, Engineering und Mathematics (STEM) strukturiert auf.
+\\
+Neue Mitarbeiter durchlaufen im Onboarding die Fachbereiche Embedded, Server und Backend sowie User Frontends.
+Die Lerninhalte bilden dafür die Grundlage der Einarbeitung. Zusätzlich sollen sie Studierende einen übersichtlichen Zugang zu technischen Themen geben und die Open-Souce-Arbeit der Auto-Intern sichtbar machen.
+
+\subsection{IST-Analyse}
+
+Die Lerninhalte von STEMgraph liegen in mehreren GitHub-Repositories der Organisation STEMgraph.
+Jede Challenge hat in ihrer README.md einen JSON-Kommentarblock. Dieser ist als gemeinsamer Standard festgelegt und enthält unter anderem:
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+    \item \texttt{uuid} - eindeutige ID der Challenge
+    \item \texttt{teaches} - Titel bzw. Lerninhalt
+    \item \texttt{keywords} - Schlagwörter
+    \item \texttt{author} and \texttt{firstused} - Autor und Erstellungsdatum
+    \item \texttt{depends\_on} - Ids der Challenges, die vorher erledigt werden sollten
+\end{itemize}
+Die Verteilung auf mehreren Repositories ist bewusst so gewählt.
+Weitere Mitwirkende können so eigene Lern-Repositories mit neuen Themenbereichen hinzufügen, solange sie die Struktur mit dem JSON-Kommentarblock einhalten.
+Gleichzeitig liegen die Informationen dadurch verteilt vor und können nicht zentral ausgewertet oder einheitlich dargestellt werden.
+
+\subsection{Problemstellung}
+
+Möchte jemand eine Challenge bearbeiten, muss er zuerst die zugehörigen Repositories finden, die Informationen lesen und dann selbst prüfen, ob noch andere Challenges als Voraussetzung genannt sind.
+Die Repositories müssen also einzeln geöffnet und die Verknüpfungen manuell nachvollzogen werden. Dadurch entsteht zusätzlicher Suche- und Einarbeitungsaufwand.
+Also fehlt eine zentrale Anwendung, die die Daten automatisch aufbereitet, vereinheitlicht, abspeichert und als Graph darstellt.
+
+\subsection{SOLL-Konzept und Projektziel}
+
+Ziel des Projekts war eine API-gestützte Webanwendung für STEMgraph. 
+Sie soll die vorhandenen Lerninhalte aus den GitHub-Repositories automatisiert aufbereiten, zentral als Graphdaten bereitstellen und die Abhängigkeiten zwischen den Challenges übersichtlich darstellen.
+\\
+Sie wurde in vier Schritte aufgeteilt:
+
+\begin{enumerate}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+    \item \texttt{Datenpipeline:} Ein Bash-Skript \texttt{get\_all\_challenges.sh} lädt die Repositories herunter und aktualisiert sie.
+    Das zweite Bash-Skript \texttt{export\_graph\_data.sh}, erzeugt eine einheitlich, geprüfte JSON-Datei, das darin ethaltenes Python-Skript liest die JSON-Kommentarblöcke aus.
+    Das dritte Bash-Skript \texttt{load\_neo4j.sh}, importiert die Daten in eine Neo4j-Graphdatenbank.
+    \item \texttt{Graphdatenbank:} Die Challenges werden als Knoten, die Abhängigkeiten als Kanten in ein von mir entworfenes Graphdatenmodell in Neo4j importiert.
+    \item \texttt{REST-API:} Eine API mit Python und FastAPI bildet die Schnittstelle zwischen Datenbank und Frontend.
+    \item \texttt{Frontend:} Eine Angular-Webanwendung zeigt die Daten als Graph-, Listen-, Suchfilter- und Detailansicht an.
+\end{enumerate}
+
+\subsubsection{Muss-Kriterien} 
+- \textit{Auszug Pflichtenheft, ausführlich im Anhang A1}
+\\
+
+\noindent
+\begin{tabularx}{\textwidth}{l| >{\raggedright\arraybackslash}X |l}
+  \hline
+  \textbf{Nr.} & \textbf{Kriterium} & \textbf{Prüfung} \\
+  \hline
+  M1 & Alle Challenge-Repositories werden automatisch geladen und aktualisiert & Testfall T1 \\
+  M2 & Die Metadaten liegen in einer einheitlichen \texttt{graph-data.json}, jede Kante zeigt auf eine gültige ID & Testfall T2 \\
+  M3 & Anzahl der Challenges und Abhängigkeiten in JSON und Neo4j stimmt überein & Testfall T3 \\
+  M4 & Die API liefert Graph-, Listen-, Keyword- und Detaildaten, ungültige IDs werden abgefangen & Testfall T4--T5 \\
+  M5 & Das Frontend zeigt Graph, Liste, Keyword-Filter und Detailansicht mit den API-Daten & Testfall T6--T8 \\
+  \hline
+\end{tabularx}
+
+\subsection{Projektabgrenzung}
+
+Nicht Bestandteil des Projekts sind:
+
+\begin{itemize}[itemsep=1pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+    \item die fachliche Erstellung und Pflege der Lerninhalte und Challenges,
+    \item die vollständige Überarbeitung aller Repositories und Metadaten,
+    \item eine mobile Anwendung,
+    \item erweiterte Statistikfunktion für denn Lernfortschtitt und des Update-Fortschritt,
+    \item die langfristige Pflege der Anwendung nach der Übergabe.
+\end{itemize}
+Ebenfalls nicht Teil des Projekts sind:
+
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+    \item \textbf{Erweiterungen nach Projektabschluss (27.10):}
+    \item \textbf{Login und Registrierung:} Nach dem Projektzeitraum habe ich ein Willkommensseite und Login mit Registrierung auf Basis von \texttt{localStorage} gebaut, für die Präsentation und als Vorbereitung.
+    Für den echten Betrieb ist das nicht sicher genug.
+    Die Anbindung an Keycloak übernimmt deshalb das Unternehmen selbst.
+    \item \textbf{nur Admins:} Scheduler für die zeitgesteuerte Aktualisierung, sofortiges Update (Instant Update) und Update-Status, also was beim letzten Update aktualisiert wurde,
+    \item \textbf{für Nutzer und Admins:} eine Statistik der Aufgaben (Admins sehen dabei alles, was Nutzer sehen, und zusätzlich die Admin-Funktionen),
+    \item Die zusätzliche Keywordseite die mit dem dazugehörigen Suchfilter verbunden wurde.
+\end{itemize}
+Die Grundversion des Updates über \texttt{Lifespan} und \texttt{BackgroundTask} stammt aus der Einarbeitung und wurde unverändert übernommen.
+ 
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+    \item \textbf{Korrektur fehlerhaft \texttt{depends\_on}-Einträge in den Repositories:} Diese habe ich außerhalb  des Projektzeitraums über Isuues, Forks und Pull Request teilweise behoben.
+    Den Rest muss der Betrieb selbst anpassen, dafür fehlte bisher die Zeit.
+    \item \textbf{Deployment auf einem Server:} Test in einer Linux-VM, Cloudflare.
+\end{itemize}
+Vor Projektbeginn habe ich mich in Testprojekten in die Technologien eingearbeitet (Bash-Skropte, Neo4j mit Docker, FastAPI, Angular)
+und waren nicht Teil der Umsetzung.
