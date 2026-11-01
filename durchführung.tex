@@ -1,0 +1,70 @@
+\section{Durchführung}
+
+\subsection{Analyse (Soll 8h/Ist 7h)}
+
+Am 21.09 wurde, habe ich mir die Struktur der JSON-Kommentarblöcke in denn Repositories angeguckt, um daraus später das Graphdatenmodell zu entwerfen.
+Dabei habe ich geprüft, welche Daten ich wirklich brauche und wo es noch Probleme gibt. DIe fehlerghadten \texttt{depends\_on}-Einträge habe ich außerhalb des Projektzeitraums teilweise behoben, sie sind deshalb nicht Teil der Umsetzung (siehe 1.5 Projektabgrenzung).
+\\
+Am 22.09 habe ich die Anforderungen die während der Einarbeitung besprochen wurden, noch einmal mit meinem Betreuer abgestimmt und danach IST, SOLL und Abgrenzung festgehalten.
+Die Analyse hat eine Stunde weniger gebraucht als geplant, weil ich die Struktur der Repositories aus der Einarbeitung schon kannte.
+
+\subsection{Planung (Soll 5h/Ist 5h)}
+
+Am 23.09 habe ich die Ressourcenplanung für Zeit, Hardware und Software gemacht und di Wirtschaftlichkeit berechnet (siehe 2.3 und 2.4).
+
+\subsection{Entwurf (Soll 8h/Ist 9h)}
+\subsubsection{Architekturentscheidungen}
+
+Aus der Einarbeitung lag ein Vergleich von zwei Varianten vor, den ich als Grundlage für den Entwurf genommen habe:
+\\
+
+\noindent
+\begin{tabularx}{\textwidth}{l| >{\raggedright\arraybackslash}l |l}
+  \textbf{Kriterium} & \textbf{C1: Frontend greift direkt auf Neo4j zu} & \textbf{C2: REST-API liefert die Daten}\\
+  \hline
+  Komplexität & hoch - Frontend muss Cypher/Neo4j kennen & gering - Frontend spricht nur HTTP\\
+  \hline
+  Flexibilität & Datenbankwechesl schwieriger & Backend autauschbar\\
+  \hline
+  Sicherheit & Datenbank direkt sichtbar & Datenbank hinter der API versteckt\\
+  \hline
+  Wartbarkeit & weniger Schichten & klare Trennung (Separation of Concerns)\\
+\end{tabularx}
+\\\\
+Ich habe mich für C2 entschieden. Die Datenbank ist dadurch nicht außen erreichbar und das Frontend braucht kein Wissen über Neo4j.
+Das passte auch zur Vorgabe meines Betreuers, keine offenen Datenbankports zu haben.
+Für mich wäre C1 am Anfang einfacher gewesen, weil ich weniger neues Wissen gebraucht hätte. Langfristig ist C2 aber die saubere Lösung.
+
+\subsubsection{Datenfluss (24.09)}
+
+GitHub-Repositories → Bash-Skript (klonen/aktualisieren) → Python-Skript (JSON-Blöcke auslesen) → \texttt{graph-data.json} → Import in Neo4j → FastAPI → generierter Angular-Client → Frontend
+\\
+
+- \textit{Auszug Datenfluss, ausführlich im Anhang A3}
+
+\includegraphics[width=5cm]{Bilder/Datenfluss.png}
+\\\\
+Für die JSON-Struktur habe ich \texttt{nodes} und \texttt{edges} festgelegt.
+Jede Challenge ist ein Node mit \texttt{id}, \texttt{teaches}, \texttt{keywords}, \texttt{author} und \texttt{firstused} jede Abhängigkeit eine Edge mit \texttt{source} und \texttt{target}.
+
+\subsubsection{Graphdatenmodell}
+
+In Neo4j wir jede Challenge ein Knoten \texttt{(:Challenge)} mit denselben Eigenschaften, jede Abhängigkeit eine Beziehung \texttt{[:DEPENDS\_ON]}.
+Die Richtung kommt direkt aus dem \texttt{depends\_on} im JSON-Kommentarblock: \texttt{(A)-[:DEPENDS\_ON]->(B)} heißt, Challenge A setzt Challenge B voraus.
+Eine Challenge kann dabei mehrere Voraussetzungen haben, die erst erledigt sein müssen, damit man sie überhaupt versteht.
+Gleichzeitig kann sie selbst Voraussetzung für eine oder mehrere nachfolgende Challenges sein. 
+In den Graphdaten ist deshalb \texttt{source} immer die Challenge mit der Abhängigkeit und \texttt{target} die vorausgesetzte Challenge.
+
+\subsubsection{API und Frontend (25.09)}
+
+Die Endpunkte habe ich nach Bereichen aufgeteilt: Graph, Liste, Keywords und Admin (Übersicht im Anhang A3).
+Für das Frontend habe ich Navbar mit Suche, Graphansicht, Listenansicht, Keyword-Filter und Detailansicht entworfen und das Testkonzept geschrieben.
+
+Die Entwurfsphase hat eine Stunde länger gedauert.
+Ich musste mich entscheiden, ob die Graphansicht als Kugel (Sphere) oder als 3D-Cluster-Graph umgesetzt wird.
+Ich habe den Cluster-Graphen genommen, weil die Challenges dort nach Keywords gruppiert und die Abhängigkeiten besser zu erkennen sind.
+Die 3D-Sphere habe ich zusätzlich als Startseite eingeplant.
+Da sie als Startseite am schönsten aussieht habe ich sie dort gesetzt.
+
+\subsection{3.4 Implementierung Datenpipline (Soll 11h/ Ist 10h)}
+
