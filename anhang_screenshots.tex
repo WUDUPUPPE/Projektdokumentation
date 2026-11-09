@@ -1,0 +1,20 @@
+\section{Screenshots der Anwendung}
+\label{anh:screenshots}
+
+Die Screenshots sind beim Nachtest am 03.11.2026 entstanden, also nach Projektabschluss. Der Login (oben rechts) und die Keyword-Seite sind Erweiterungen nach dem Projekt und nicht Teil der Projektleistung (siehe Abschnitt 1.5).
+
+% Bild nur einbinden, wenn die Datei in Bilder/ liegt
+\newcommand{\screenshot}[3]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{Bilder/#1}{\includegraphics[width=#2\textwidth]{Bilder/#1}}{\fbox{\parbox{0.6\textwidth}{\centering Bild fehlt: \texttt{\detokenize{Bilder/#1}}}}}
+    \caption{#3}
+  \end{figure}}
+
+\screenshot{screen_sphere.jpg}{0.8}{Startseite mit der Sphere-Ansicht aller Challenges}
+\screenshot{screen_graph_tooltip.jpg}{0.8}{Graphansicht (Cluster) mit Tooltip einer Challenge, die meistgenutzte Ansicht}
+\screenshot{screen_carousel.jpg}{0.8}{Carousel: links die Voraussetzungen, rechts die darauf aufbauenden Challenges}
+\screenshot{screen_detail.jpg}{0.7}{Detailansicht mit README und Download der Dateien}
+\screenshot{screen_api_down.jpg}{0.5}{Statusanzeige in der Navbar bei gestoppter API (T6)}
+\screenshot{screen_keyword.jpg}{0.8}{Challenges zum Keyword \texttt{Linux} (Keyword-Seite, nach Projektabschluss)}
+\screenshot{screen_mobil.jpg}{0.3}{Mobile Ansicht (T8), die Suchleiste verdeckt das Menü}

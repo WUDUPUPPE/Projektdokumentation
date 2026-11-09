@@ -1,88 +1,45 @@
 \section{Projektplanung}
 
 \subsection{Vorgehensmodell}
-Es wurde als Vorgehensmodell das agile Scrum-Framework gewählt.
-Habe aber trotzdem in Phasen gearbeitet und versucht das Wasserfallmodell zu berücksichtigen, um die Dokumentation übersichtlicher zu gestalten.
-Was leider nicht immer funktioniert hatte, da ich nachträglich noch Endpunkte anpassen musste, die ich vorher nicht bedacht hatte.
+
+Als Vorgehensmodell habe ich ein Phasenmodell nach dem Wasserfallprinzip gewählt.
+Der Projektumfang war durch den Antrag fest vorgegeben, und ich habe das Projekt allein umgesetzt.
+Deshalb passten feste Phasen mit einer klaren Reihenfolge besser zu meinem Projekt.
+Ganz streng ließ sich das Modell aber nicht einhalten. Während der Umsetzung musste ich einzelne Endpunkte nachträglich anpassen, die ich im Entwurf nicht bedacht hatte. Diese Rückkopplungen habe ich jeweils in der laufenden Phase eingearbeitet und mit meinem Betreuer abgestimmt.
 
 \subsection{Zeitplanung}
 
-Für das Projekt standen 80 Stunden zur Verfügung. 
-Die Zeitplanung habe ich aus dem Antrag übernommen und in Arbeitspakete aufgeteilt:
+Für das Projekt standen 80 Stunden zur Verfügung.
+Die Zeitplanung habe ich aus dem Antrag übernommen und in 9 Phasen mit 22 Arbeitspaketen aufgeteilt (Abbildung~\ref{fig:psp}).
+Die ausführliche Tabelle steht in Anhang~\ref{anh:zeitplan}.
 
-\noindent
-\begin{tabularx}{\textwidth}{l| >{\raggedright\arraybackslash}X |l}
-  \textbf{Nr.} & \textbf{Phasen/Arbeitspaket} & \textbf{Soll} \\
-  \hline
-  1 & Analysephase & 8h \\
-  \hline
-  1.1 & GitHub-Repositories, JSON-Kommentarblöcke und Neo4j Struktur analysieren & 3h \\
-  1.2 & Anforderungen an Datenpipline, API, Frontend und Projekumfang abstimmen & 3h \\
-  1.3 & IST-Zustand, SOLL-Konzept und Projektabgrenzung festlegen &  2h \\
-    \hline
-  2 & Planungsphase & 5h \\
-  \hline
-  2.1 & Ressourcenplanung für Zeit, Sachmittel und Durchführung & 2h \\
-  2.2 & Wirtschaftlichkeitsbetrachtung und Risikoanalyse & 3h \\
-    \hline
-  3 & Entwurfsphase & 8h \\
-  \hline
-  3.1 & Datenfluss und einheitliche JSON-Struktur entwerfen & 2h \\
-  3.2 & Neo4j-Graphdatenmodell und Importverfahren entwerfen & 2h \\
-  3.3 & REST-API und Endpunkte entwerfen & 2h \\
-  3.4 & Frontend-Ansichten, Navgigation und Testkonzepte entwerfen & 2h \\
-    \hline
-  4 & Implementierung Datenpipeline & 11h \\
-  \hline
-  4.1 & Bash-Skript zum Herunterladen und Aktualisieren der Repositories & 4h \\
-  4.2 & Python-Skript zum Auslesen der JSON-Kommentarblöcke & 4h \\
-  4.3 & Einheitliche JSON-atei erzeugen und validieren & 3h \\
-    \hline
-  5 & Implementierung Neo4j und API & 15h \\
-  \hline
-  5.1 & Neo4j einbinden, Challenges und Abhängigkeiten importieren & 5h \\
-  5.2 & REST-API mit FastAPI und Neo4j-Anbindung & 4h\\
-  5.3 & Endpunkte für Graph-, Listen-, Sichfilter- und Detailansicht & 4h \\
-  5.4 & Rüchgabedaten für das Frontend aufbereiten & 2h \\
-    \hline
-  6 & Implementierung Frontend & 11h \\
-  \hline
-  6.1 & Grundstruktur, Navigation und HTTP-Anbindung & 3h \\
-  6.2 & Graphansicht mit \texttt{three.js} & 3h \\
-  6.3 & Listenansicht, Keyword-Filter und Detailansicht & 5h \\
-    \hline
-  7 & Testphase & 7h \\
-  \hline
-  8 & Abnahme und Übergabe & 3h \\
-  \hline
-  9 & Dokumentation & 12h \\
-  \hline
-  & \textbf{Gesamt} & \textbf{80h} \\
-  \hline
-\end{tabularx}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.44\textwidth]{Bilder/psp.png}
+  \caption{Projektstrukturplan mit Soll-Stunden}
+  \label{fig:psp}
+\end{figure}
 
-\subsubsection{Gantt-Diagramm} 
-- \textit{Auszug Gantt-Diagramm, ausführlich im Anhang A2}
-
-\includegraphics[width=7cm]{Bilder/GanttChart.png} 
+Die Abhängigkeiten der Phasen zeigt der Netzplan in Anhang~\ref{anh:netzplan}. Dort sind die Phasen nacheinander mit ihrem geplanten Aufwand eingetragen, das Projektende liegt bei 80 Stunden.
+Tatsächlich habe ich die Dokumentation ab dem 13.10. parallel geschrieben, mit etwa einer Stunde pro Tag neben Frontend und Test. Den tatsächlichen Ablauf nach Arbeitstagen zeigt das Gantt-Diagramm in Anhang~\ref{anh:gantt}.
 
 \subsection{Ressourcenplanung}
 
 \noindent
-\begin{tabularx}{\textwidth}{X| >{\raggedright\arraybackslash}X |X}
+\begin{tabularx}{\textwidth}{L{1.0} | L{1.2} | L{0.8}}
   \textbf{Ressource} & \textbf{Einsatz} & \textbf{Herkunft} \\
   \hline
   Laptop mit Linux & Entwicklung, Docker, Tests & vom Betrieb gestellt \\
   \hline
-  Eigenes Macbook & Entwicklung, Dokumentation, Präsentation & privat \\
+  Eigenes MacBook & Entwicklung, Dokumentation, Präsentation & privat \\
   \hline
   Git/GitHub & Versionsverwaltung, Quelle der Challenge-Repositories & öffentlich \\
   \hline
-  Docker/ Docker Compose & Betrieb von Neo4j und API in COntainern & öffentlich \\
+  Docker/Docker Compose & Betrieb von Neo4j, PostgreSQL und API in Containern & öffentlich \\
   \hline
   Neo4j 5.11 & Graphdatenbank & öffentlich, Datenmodell im Projekt entworfen \\
   \hline
-  PostgresSQL & Speicherung der README-Inhalte und Assets (Abweichung, siehe 3.5) & öffentlich \\
+  PostgreSQL & Speicherung der README-Inhalte und Assets (Abweichung, siehe 3.5) & öffentlich \\
   \hline
   Python 3.13, FastAPI, Pydantic, uvicorn & REST-API und Verarbeitung & öffentlich \\
   \hline
@@ -92,72 +49,85 @@ Die Zeitplanung habe ich aus dem Antrag übernommen und in Arbeitspakete aufgete
   \hline
   LaTeX, Makefile & Dokumentation & öffentlich \\
   \hline
-  Personal & Ich (80h), Projektbetreuer (5h) & - \\
+  Personal & Ich (80\,h), Projektbetreuer (5\,h) & -- \\
   \hline
 \end{tabularx}
 
 \subsection{Kostenplanung und Wirtschaftlichkeitsbetrachtung}
 
-\textbf{Tatsächliche Kosten:}
-\smallskip
+\subsubsection{Tatsächliche Kosten}
+
 \noindent
-\begin{tabularx}{\textwidth}{l| >{\raggedright\arraybackslash}l |l}
+\begin{tabularx}{\textwidth}{L{1.2} | L{1.1} | L{0.7}}
   \textbf{Posten} & \textbf{Berechnung} & \textbf{Kosten} \\
-   \hline
-  Personal Prüfling/Praktikant & 80h * 0€/h & 0€ \\
-   \hline
-  Personal Projektbetreuer & 5h * 30€/h & 150€ \\
-   \hline
-  Sachmittel (Hardware, Arbeitsplatz) & Gestellt vom Betrieb & 0€ \\
-   \hline
-  Software & (Open Source), Kostenlos & 0€ \\
-   \hline
-  Gesamt & & 150€ \\
+  \hline
+  Personal Prüfling/Praktikant & 80\,h $\times$ 0\,€/h & 0\,€ \\
+  \hline
+  Personal Projektbetreuer & 5\,h $\times$ 30\,€/h & 150\,€ \\
+  \hline
+  Sachmittel (Hardware, Arbeitsplatz) & vom Betrieb gestellt & 0\,€ \\
+  \hline
+  Software & Open Source, kostenlos & 0\,€ \\
+  \hline
+  \textbf{Gesamt} & & \textbf{150\,€} \\
 \end{tabularx}
-\textbf{Kalkulatorische Kosten:}
-\smallskip
+
+\medskip
+\subsubsection{Kalkulatorische Kosten}
+
 \noindent
-\begin{tabularx}{\textwidth}{l| >{\raggedright\arraybackslash}l |l}
+\begin{tabularx}{\textwidth}{L{1.2} | L{1.1} | L{0.7}}
   \textbf{Posten} & \textbf{Berechnung} & \textbf{Kosten} \\
-   \hline
-  Personal Mitarbeiter & 80h * 26,87€/h & 2.149,60€ \\
-   \hline
-  Personal Projektbetreuer & 5h * 30€/h & 150€ \\
-   \hline
-  Sachmittel (Hardware, Arbeitsplatz) & Pauschale & 385€ \\
-   \hline
-  Software & (Open Source), Kostenlos & 0€ \\
-   \hline
-  Gesamt & & 2.684,60€ \\
+  \hline
+  Personal Mitarbeiter & 80\,h $\times$ 26,87\,€/h & 2.149,60\,€ \\
+  \hline
+  Personal Projektbetreuer & 5\,h $\times$ 30\,€/h & 150,00\,€ \\
+  \hline
+  Sachmittel (Laptop, Arbeitsplatz) & Pauschale & 385,00\,€ \\
+  \hline
+  Software & Open Source, kostenlos & 0,00\,€ \\
+  \hline
+  \textbf{Gesamt} & & \textbf{2.684,60\,€} \\
 \end{tabularx}
-Da das Praktikum unbezahlt war und die Hardware vom Betrieb gestellt wurde, entstanden tatsächlich nur 150 € für die Betreuung.
-Um die Wirtschaftlichkeit realistisch zu bewerten, habe ich zusätzlich kalkulatorische Kosten angesetzt, also die Kosten, die bei einer Umsetzung durch einen Mitarbeitenden entstanden wären.
-\\\textbf{Nutzen (Angaben des Betreuers)}
+
+\medskip
+Da das Praktikum unbezahlt war und die Hardware vom Betrieb gestellt wurde, sind tatsächlich nur 150\,€ für die Betreuung angefallen.
+Um die Wirtschaftlichkeit realistisch zu bewerten, habe ich zusätzlich kalkulatorische Kosten angesetzt. Das sind die Kosten, die entstanden wären, wenn ein neuer Mitarbeiter für das Projekt eingestellt worden wäre.
+Den Stundensatz von 26,87\,€/h und die Pauschale von 385\,€ für Laptop und Arbeitsplatz hat mir mein Betreuer genannt.
+
+\subsubsection{Nutzen (Angaben des Betreuers)}
+
 \begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
-    \item Onboarding über alle drei Abreilungen ( Embedded, Server Backend, User Frontends): 3 Monate * 160h = 480h
-    \item 480h * 30€/h = 14.400€ pro neuem Mitarbeitenden
-    \item Ziel: 10\% schnelleres Onboarding = 48h bzw. 1440€ Einsparung pro neuem Mitarbeitenden
+    \item Onboarding über alle drei Abteilungen (Embedded, Server Backend, User Frontends): 3 Monate $\times$ 160\,h = 480\,h
+    \item 480\,h $\times$ 26,87\,€/h = 12.897,60\,€ pro neuem Mitarbeiter
+    \item Ziel: 10\,\% schnelleres Onboarding = 48\,h bzw. 1.289,76\,€ Einsparung pro neuem Mitarbeiter
 \end{itemize}
-\textbf{Amortisation}
-\\
-Amortisationzeit = Tatsächliche Kosten / Nutzen pro neuem Mitarbeitenden = 150€ / 1.440€ = 0,104 neue Mitarbeitende
-\\
-Amortisationzeit = Kalkulatorische Kosten / Nutzen pro neuem Mitarbeitenden = 2.684,60€ / 1.440€ = 1,86 neue Mitarbeitende
-\\
-\textbf{Qualitativer Nutzen}
+
+\subsubsection{Amortisation}
+
 \begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
-    \item Voraussetzungen und nächste Lernschritte sind auf einen Blick sichtbar
-    \item Neue Repositories erscheinen nach dem Update automatisch, ohne manuelle Pflege
-    \item Die Datenbank liegt hinter der API und hat keine offenen Ports nach außen
-    \item Die Open-Source-Arbeit der Auto-Intern wird für Studierende sichtbar (Marketing)
+    \item Tatsächliche Kosten: 150\,€ $\div$ 1.289,76\,€ $\approx$ 0,12. Die Kosten sind direkt schon amortisiert da ich es übernommen habe.
+    \item Kalkulatorische Kosten: 2.684,60\,€ $\div$ 1.289,76\,€ $\approx$ 2,08. Das Projekt hat sich damit im Laufe des dritten neuen Mitarbeiters amortisiert.
+\end{itemize}
+
+Die 10\,\% sind eine Zielvorgabe und noch kein gemessenes Ergebnis.
+
+\subsubsection{Qualitativer Nutzen}
+
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+    \item Voraussetzungen und nächste Lernschritte sind auf einen Blick sichtbar.
+    \item Neue Repositories erscheinen nach dem Update automatisch, ohne manuelle Pflege.
+    \item Die Datenbanken liegen hinter der API und haben keine offenen Ports nach außen.
+    \item Die Open-Source-Arbeit der Auto-Intern wird für Studierende sichtbar (Marketing).
 \end{itemize}
 
 \subsection{Qualitätssicherung}
+
 \begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
     \item Skripte mit ShellCheck prüfen
-    \item jeden API-Endpunkt mit \textsl{curl} und über die FastAPI-Dokumentation (\texttt{/docs}) testen
-    \item Datenmenge vergleichen: Repositories → JSON → und Neo4j → API → Frontend
+    \item jeden API-Endpunkt mit \texttt{curl} und über die FastAPI-Dokumentation (\texttt{/docs}) testen
+    \item Datenmengen vergleichen: Repositories $\rightarrow$ JSON $\rightarrow$ Neo4j $\rightarrow$ API $\rightarrow$ Frontend
     \item Typisierung mit Pydantic (API) und TypeScript (Frontend)
-    \item Zwischenabstimmung mit dem Betreuer, Abnahme am Ende
-    \item Testkonzept: - Anhang A4
+    \item Zwischenabstimmungen mit dem Betreuer, Abnahme am Ende
+    \item Testkonzept: siehe Anhang~\ref{anh:testkonzept}
 \end{itemize}

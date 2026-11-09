@@ -1,0 +1,115 @@
+\section{Code-Auszüge}
+\label{anh:code}
+
+Die folgenden Auszüge zeigen die Kernfunktionen. Der vollständige Code liegt in den Repositories \texttt{STEMgraph-API} und \texttt{STEMgraph-Website}.
+
+\subsection{Repositories klonen oder aktualisieren (\texttt{get\_all\_challenges.sh})}
+
+{\small
+\begin{verbatim}
+get_all_challenge() {
+  local id="$1"
+  if [[ ! "$id" =~ ^[0-9a-fA-F-]{36}$ ]]; then   # nur gültige UUIDs zulassen
+    echo "    Überspringe ungültige ID: $id"
+    return
+  fi
+  [[ -n "${VISITED[$id]:-}" ]] && return         # schon verarbeitet
+  VISITED["$id"]=1
+  local repo_url="https://github.com/${GITHUB_ORG}/${id}.git"
+  local target_dir="${BASE_DIR}/${id}"
+  if [[ -d "$target_dir/.git" ]]; then           # Repo vorhanden -> aktualisieren
+    git -C "$target_dir" pull --ff-only --quiet
+  else                                           # sonst neu klonen
+    git clone --depth 1 --quiet "$repo_url" "$target_dir"
+  fi
+  # ... JSON-Block lesen, depends_on auslesen und rekursiv aufrufen
+}
+\end{verbatim}
+}
+
+\subsection{Kanten erzeugen (\texttt{export\_graph\_data.sh}, Python-Teil)}
+
+{\small
+\begin{verbatim}
+for dep in depends_on:
+    if not isinstance(dep, str) or not dep:
+        continue
+    edges.append({
+        "source": dep,   # vorausgesetzte Challenge
+        "target": cid    # aktuelle Challenge, die darauf aufbaut
+    })
+\end{verbatim}
+}
+
+\subsection{Kanten in Neo4j importieren (\texttt{load\_neo4j.sh})}
+
+{\small
+\begin{verbatim}
+def load_edges(tx, edges):
+    for e in edges:
+        tx.run("""
+            MATCH (target:Challenge {id: $target})
+            MATCH (source:Challenge {id: $source})
+            MERGE (target)-[:DEPENDS_ON]->(source)
+        """, target=e.get("target", ""), source=e.get("source", ""))
+
+with driver.session() as session:
+    session.execute_write(load_nodes, nodes)   # erst alle Knoten
+    session.execute_write(load_edges, edges)   # danach alle Kanten
+\end{verbatim}
+}
+
+\subsection{Kanten für die API abfragen (\texttt{graph\_queries.py})}
+
+{\small
+\begin{verbatim}
+all_edges_query = """
+MATCH (c:Challenge)-[:DEPENDS_ON]->(dep:Challenge)
+RETURN DISTINCT dep.id AS source, c.id AS target
+"""
+\end{verbatim}
+}
+
+\subsection{Voraussetzungen und Nachfolger im Frontend (\texttt{graph-view.ts})}
+
+{\small
+\begin{verbatim}
+for (const edge of graphData.edges) {
+  if (edge.target === nodeId) {                  // Voraussetzung (links)
+    const predecessor = this.nodeById.get(edge.source);
+    if (predecessor) { predecessors.push(predecessor); }
+  }
+  if (edge.source === nodeId) {                  // baut darauf auf (rechts)
+    const successor = this.nodeById.get(edge.target);
+    if (successor) { successors.push(successor); }
+  }
+}
+\end{verbatim}
+}
+
+\subsection{Eigener Service über dem generierten API-Client\\(\texttt{stemgraph-api.service.ts})}
+
+{\small
+\begin{verbatim}
+@Injectable({ providedIn: 'root' })
+export class STEMgraphApiService {
+  private readonly api = inject(Api);
+
+  healthcheck() {
+    return from(this.api.invoke(healthcheckHealthcheckGet));
+  }
+
+  databasecheck() {
+    return from(this.api.invoke(databasecheckDatabasecheckGet));
+  }
+
+  mainGraph() {
+    return from(this.api.invoke(getGraphGraphGet));
+  }
+
+  mainList() {
+    return from(this.api.invoke(getListListGet));
+  }
+}
+\end{verbatim}
+}

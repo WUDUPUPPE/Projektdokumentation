@@ -1,0 +1,61 @@
+\section{Übergabeprotokoll}
+\label{anh:uebergabe}
+
+\noindent
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.21\textwidth} | >{\raggedright\arraybackslash}X}
+  \textbf{Projekt} & STEMgraph -- API-gestützte Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern-Repositories \\
+  \hline
+  \textbf{Datum} & 23.10.2026 \\
+  \hline
+  \textbf{Teilnehmer} & Stephan Bökelmann (Projektbetreuer), Tejani Ken Awudu Mohammed (Prüfling) \\
+  \hline
+  \textbf{Vorgestellt} & Datenpipeline, Import in Neo4j und PostgreSQL, REST-API, Graph-, Listen- und Detailansicht \\
+  \hline
+  \textbf{Übergeben} & Repositories \texttt{STEMgraph-API} und \texttt{STEMgraph-Website}, README mit Startanleitung, Admin-Dokumentation (Anhang~\ref{anh:admin}) \\
+  \hline
+  \textbf{Ergebnis} & Abgenommen mit offenen Punkten. Besonders gut fand der Betreuer die Startseite und die README in der Detailansicht. \\
+  \hline
+  \textbf{Offene Punkte} & Server-Deployment, Anmeldung mit Keycloak, Keyword-Seite \\
+\end{tabularx}
+
+\vspace{1.5cm}
+\noindent
+\begin{tabular}{p{0.45\textwidth} p{0.45\textwidth}}
+  \rule{0.4\textwidth}{0.4pt} & \rule{0.4\textwidth}{0.4pt} \\
+  Stephan Bökelmann, Projektbetreuer & Tejani Ken Awudu Mohammed, Prüfling \\
+\end{tabular}
+
+\section{Admin-Dokumentation}
+\label{anh:admin}
+
+\textbf{Voraussetzungen:} Linux mit Docker und Docker Compose, Git, eine \texttt{.env} mit den Zugangsdaten für Neo4j, PostgreSQL und dem Admin-Token (\texttt{WRITE\_TOKEN}). Die ausführliche Anleitung steht in der \texttt{README.md} der API.
+
+\textbf{API und Datenbanken starten} (im Ordner \texttt{STEMgraph-API}):
+
+\begin{verbatim}
+docker compose up -d --build
+docker compose ps              # alle drei Container müssen "Up" zeigen
+\end{verbatim}
+
+\textbf{Prüfen, ob alles läuft:}
+
+\begin{verbatim}
+curl http://localhost:8000/healthcheck     # erwartet "status":"ok"
+curl http://localhost:8000/databasecheck   # erwartet "status":"online"
+\end{verbatim}
+
+\textbf{Daten laden bzw. aktualisieren:} Nach dem ersten Start sind die Datenbanken leer. Das Update klont bzw. aktualisiert alle Challenges und lädt sie in Neo4j und PostgreSQL:
+
+\begin{verbatim}
+curl -X POST http://localhost:8000/admin/update-challenges \
+     -H "x-api-key: <WRITE_TOKEN>"
+\end{verbatim}
+
+\textbf{Frontend starten} (im Ordner \texttt{STEMgraph-Website}):
+
+\begin{verbatim}
+npm ci
+npm start                      # danach http://localhost:4200 öffnen
+\end{verbatim}
+
+Die Datenbanken haben keine offenen Ports. Zum Debuggen ohne Docker können sie über eine \texttt{docker-compose.override.yml} freigegeben werden, das steht in Abschnitt 9 der README.

@@ -1,70 +1,207 @@
 \section{Durchführung}
 
-\subsection{Analyse (Soll 8h/Ist 7h)}
+\subsection{Analyse (Soll 8\,h / Ist 7\,h)}
 
-Am 21.09 wurde, habe ich mir die Struktur der JSON-Kommentarblöcke in denn Repositories angeguckt, um daraus später das Graphdatenmodell zu entwerfen.
-Dabei habe ich geprüft, welche Daten ich wirklich brauche und wo es noch Probleme gibt. DIe fehlerghadten \texttt{depends\_on}-Einträge habe ich außerhalb des Projektzeitraums teilweise behoben, sie sind deshalb nicht Teil der Umsetzung (siehe 1.5 Projektabgrenzung).
-\\
-Am 22.09 habe ich die Anforderungen die während der Einarbeitung besprochen wurden, noch einmal mit meinem Betreuer abgestimmt und danach IST, SOLL und Abgrenzung festgehalten.
+Am 21.09. habe ich mir die Struktur der JSON-Kommentarblöcke in den Repositories angeguckt, um daraus später das Graphdatenmodell zu entwerfen.
+Dabei habe ich geprüft, welche Daten ich wirklich brauche und wo es noch Probleme gibt. Die fehlerhaften \texttt{depends\_on}-Einträge habe ich außerhalb des Projektzeitraums teilweise behoben, sie sind deshalb nicht Teil der Umsetzung (siehe 1.5).
+
+Am 22.09. habe ich die Anforderungen, die während der Einarbeitung besprochen wurden, noch einmal mit meinem Betreuer abgestimmt und danach IST, SOLL und Abgrenzung festgehalten.
 Die Analyse hat eine Stunde weniger gebraucht als geplant, weil ich die Struktur der Repositories aus der Einarbeitung schon kannte.
 
-\subsection{Planung (Soll 5h/Ist 5h)}
+\subsection{Planung (Soll 5\,h / Ist 5\,h)}
 
-Am 23.09 habe ich die Ressourcenplanung für Zeit, Hardware und Software gemacht und di Wirtschaftlichkeit berechnet (siehe 2.3 und 2.4).
+Am 23.09. habe ich die Ressourcenplanung für Zeit, Hardware und Software gemacht und die Wirtschaftlichkeit berechnet (siehe 2.3 und 2.4).
 
-\subsection{Entwurf (Soll 8h/Ist 9h)}
-\subsubsection{Architekturentscheidungen}
+\subsection{Entwurf (Soll 8\,h / Ist 9\,h)}
+
+\subsubsection{Architekturentscheidung}
 
 Aus der Einarbeitung lag ein Vergleich von zwei Varianten vor, den ich als Grundlage für den Entwurf genommen habe:
-\\
 
+\medskip
 \noindent
-\begin{tabularx}{\textwidth}{l| >{\raggedright\arraybackslash}l |l}
-  \textbf{Kriterium} & \textbf{C1: Frontend greift direkt auf Neo4j zu} & \textbf{C2: REST-API liefert die Daten}\\
+\begin{tabularx}{\textwidth}{L{0.6} | L{1.2} | L{1.2}}
+  \textbf{Kriterium} & \textbf{C1: Frontend greift direkt auf Neo4j zu} & \textbf{C2: REST-API liefert die Daten} \\
   \hline
-  Komplexität & hoch - Frontend muss Cypher/Neo4j kennen & gering - Frontend spricht nur HTTP\\
+  Komplexität & hoch -- Frontend muss Cypher/Neo4j kennen & gering -- Frontend spricht nur HTTP \\
   \hline
-  Flexibilität & Datenbankwechesl schwieriger & Backend autauschbar\\
+  Flexibilität & Datenbankwechsel schwieriger & Backend austauschbar \\
   \hline
-  Sicherheit & Datenbank direkt sichtbar & Datenbank hinter der API versteckt\\
+  Sicherheit & Datenbank direkt sichtbar & Datenbank hinter der API versteckt \\
   \hline
-  Wartbarkeit & weniger Schichten & klare Trennung (Separation of Concerns)\\
+  Wartbarkeit & weniger Schichten & klare Trennung (Separation of Concerns) \\
 \end{tabularx}
-\\\\
-Ich habe mich für C2 entschieden. Die Datenbank ist dadurch nicht außen erreichbar und das Frontend braucht kein Wissen über Neo4j.
+
+\medskip
+Ich habe mich für C2 entschieden. Die Datenbank ist dadurch nicht von außen erreichbar, und das Frontend braucht kein Wissen über Neo4j.
 Das passte auch zur Vorgabe meines Betreuers, keine offenen Datenbankports zu haben.
-Für mich wäre C1 am Anfang einfacher gewesen, weil ich weniger neues Wissen gebraucht hätte. Langfristig ist C2 aber die saubere Lösung.
+Für mich wäre C1 am Anfang einfacher gewesen, weil ich weniger neues Wissen gebraucht hätte. Langfristig ist C2 aber die sauberere Lösung.
 
-\subsubsection{Datenfluss (24.09)}
+\subsubsection{Systemarchitektur}
 
-GitHub-Repositories → Bash-Skript (klonen/aktualisieren) → Python-Skript (JSON-Blöcke auslesen) → \texttt{graph-data.json} → Import in Neo4j → FastAPI → generierter Angular-Client → Frontend
-\\
+Daraus ergibt sich der Aufbau in Abbildung~\ref{fig:architektur}. Die API und Neo4j laufen als Container über Docker Compose in einem gemeinsamen internen Netz (\texttt{backendnetwork}). PostgreSQL kam während der Umsetzung als dritter Container dazu (siehe 3.5).
+Nach außen ist nur die API über Port 8000 erreichbar, die Datenbanken sprechen nur mit der API.
+Die geklonten Repositories (\texttt{challenges/}) und die erzeugte \texttt{graph-data.json} (\texttt{data/}) sind als Volumes in den API-Container eingebunden. So überstehen sie einen Neustart, und die Skripte im Container können darauf zugreifen.
+Das Angular-Frontend läuft im Browser und schickt seine Anfragen über \texttt{/api} an die API. In der Entwicklungsumgebung leitet ein Proxy diese Anfragen auf Port 8000 weiter.
 
-- \textit{Auszug Datenfluss, ausführlich im Anhang A3}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{Bilder/systemarchitektur.png}
+  \caption{Systemarchitektur von STEMgraph, ausführlich in Anhang~\ref{anh:architektur}}
+  \label{fig:architektur}
+\end{figure}
 
-\includegraphics[width=5cm]{Bilder/Datenfluss.png}
-\\\\
+\subsubsection{Datenfluss (24.09.)}
+
+Am 24.09. habe ich den Datenfluss entworfen (Anhang~\ref{anh:datenfluss}).
+Zuerst klont bzw. aktualisiert das Bash-Skript \texttt{get\_all\_challenges.sh} alle Challenge-Repositories lokal.
+Danach liest \texttt{export\_graph\_data.sh} die README-Dateien, holt sich mit dem enthaltenen Python-Teil den JSON-Kommentarblock heraus und schreibt alle Challenges und Abhängigkeiten in eine einheitliche \texttt{graph-data.json}.
+Diese Datei ist die Übergabestelle zwischen Datenpipeline und Datenbank: \texttt{load\_neo4j.sh} lädt sie in Neo4j.
+Die API liest die Daten über Cypher-Abfragen, wandelt sie mit Pydantic in feste Antwortformate um und liefert sie als JSON an den generierten Angular-Client im Frontend.
+Der Zweig über \texttt{load\_postgres.sh} nach PostgreSQL kam erst während der Umsetzung dazu (siehe 3.5).
+
+
 Für die JSON-Struktur habe ich \texttt{nodes} und \texttt{edges} festgelegt.
-Jede Challenge ist ein Node mit \texttt{id}, \texttt{teaches}, \texttt{keywords}, \texttt{author} und \texttt{firstused} jede Abhängigkeit eine Edge mit \texttt{source} und \texttt{target}.
+Jede Challenge ist ein Node mit \texttt{id}, \texttt{teaches}, \texttt{keywords}, \texttt{author} und \texttt{firstused}, jede Abhängigkeit eine Edge mit \texttt{source} und \texttt{target}.
 
 \subsubsection{Graphdatenmodell}
 
-In Neo4j wir jede Challenge ein Knoten \texttt{(:Challenge)} mit denselben Eigenschaften, jede Abhängigkeit eine Beziehung \texttt{[:DEPENDS\_ON]}.
+In Neo4j wird jede Challenge ein Knoten \texttt{(:Challenge)} mit denselben Eigenschaften und jede Abhängigkeit eine Beziehung \texttt{[:DEPENDS\_ON]}.
 Die Richtung kommt direkt aus dem \texttt{depends\_on} im JSON-Kommentarblock: \texttt{(A)-[:DEPENDS\_ON]->(B)} heißt, Challenge A setzt Challenge B voraus.
 Eine Challenge kann dabei mehrere Voraussetzungen haben, die erst erledigt sein müssen, damit man sie überhaupt versteht.
-Gleichzeitig kann sie selbst Voraussetzung für eine oder mehrere nachfolgende Challenges sein. 
-In den Graphdaten ist deshalb \texttt{source} immer die Challenge mit der Abhängigkeit und \texttt{target} die vorausgesetzte Challenge.
+Gleichzeitig kann sie selbst Voraussetzung für eine oder mehrere nachfolgende Challenges sein.
+In der \texttt{graph-data.json} und in allen API-Antworten ist deshalb \texttt{source} immer die vorausgesetzte Challenge und \texttt{target} die Challenge, die darauf aufbaut.
+Den Import habe ich in zwei Schritten geplant, erst alle Knoten und dann alle Kanten, damit keine Kante auf einen Knoten zeigt, den es noch nicht gibt.
 
-\subsubsection{API und Frontend (25.09)}
+\subsubsection{API und Frontend (25.09.)}
 
-Die Endpunkte habe ich nach Bereichen aufgeteilt: Graph, Liste, Keywords und Admin (Übersicht im Anhang A3).
-Für das Frontend habe ich Navbar mit Suche, Graphansicht, Listenansicht, Keyword-Filter und Detailansicht entworfen und das Testkonzept geschrieben.
+Die Endpunkte habe ich nach Bereichen in eigene Router aufgeteilt:
+
+\medskip
+\noindent
+\begin{tabularx}{\textwidth}{L{0.6} | L{1.4}}
+  \textbf{Router} & \textbf{Endpunkte (Auszug)} \\
+  \hline
+  Graph & \texttt{GET /graph}, \texttt{/graph/challenges/depends-on}, \texttt{/subgraph} \\
+  \hline
+  Liste & \texttt{GET /list}, \texttt{/list/challenges/depends-on}, \texttt{/sublist} \\
+  \hline
+  Keywords & \texttt{GET /keywords/list}, \texttt{/keywords/challenges/list}, \texttt{/keywords/graph} \\
+  \hline
+  Inhalte & \texttt{GET /challenges/\{id\}/content} (ab 09.10., siehe 3.5) \\
+  \hline
+  Status & \texttt{GET /healthcheck}, \texttt{/databasecheck} \\
+\end{tabularx}
+
+\medskip
+Die Status-Endpunkte prüfen nur, ob die API läuft und die Datenbank erreichbar ist. Daneben habe ich Admin-Endpunkte für das manuelle Update, den Update-Status und den Scheduler entworfen. Sie nutzen die Grundversion des Updates mit \texttt{Lifespan} und \texttt{BackgroundTask} aus der Einarbeitung. Die Oberfläche dafür in der Website habe ich aus Zeitgründen erst nach Projektabschluss fertig gebaut (siehe 1.5).
+Die vollständige Übersicht steht in Anhang~\ref{anh:endpunkte}.
+
+Für das Frontend habe ich eine Navbar mit Suche, eine Graphansicht, eine Listenansicht, einen Keyword-Filter und eine Detailansicht entworfen und das Testkonzept geschrieben.
 
 Die Entwurfsphase hat eine Stunde länger gedauert.
 Ich musste mich entscheiden, ob die Graphansicht als Kugel (Sphere) oder als 3D-Cluster-Graph umgesetzt wird.
 Ich habe den Cluster-Graphen genommen, weil die Challenges dort nach Keywords gruppiert und die Abhängigkeiten besser zu erkennen sind.
-Die 3D-Sphere habe ich zusätzlich als Startseite eingeplant.
-Da sie als Startseite am schönsten aussieht habe ich sie dort gesetzt.
+Die 3D-Sphere habe ich zusätzlich als Startseite eingeplant. Sie zeigt beim Einstieg alle Challenges auf einen Blick und macht neugierig. Das passt zum Ziel, Studierende auf die Open-Source-Arbeit aufmerksam zu machen.
 
-\subsection{3.4 Implementierung Datenpipline (Soll 11h/ Ist 10h)}
+\subsection{Implementierung Datenpipeline (Soll 11\,h / Ist 10\,h)}
 
+\subsubsection{AP 4.1 Bash-Skript (28.09., Soll 4\,h / Ist 3\,h)}
+Als Erstes habe ich das Bash-Skript \texttt{get\_all\_challenges.sh} gebaut. 
+Es fragt über die GitHub-API alle Repositories der Organisation STEMgraph ab und nimmt nur die, deren Name eine gültige UUID ist.
+Ist ein Repository schon lokal vorhanden, wird es mit \texttt{git pull} aktualisiert, sonst wird es neu geklont.
+Danach liest das Skript die \texttt{depends\_on}-Einträge aus und ruft sich für jede gültige UUID selbst wieder auf.
+Bereits verarbeitete IDs merkt es sich, damit keine Challenge doppelt geladen wird.
+Am Ende schreibt das Skript eine kleine Statistik, wie viele Repositories neu geklont und wie viele aktualisiert wurden.
+Geprüft habe ich das Skript mit ShellCheck.
+Das Arbeitspaket ging eine Stunde schneller als geplant, weil ich Teilweise aus der Einarbeitung schon wusste, wie ich es aufbaue (Auszug in Anhang~\ref{anh:code}).
+
+\subsubsection{AP 4.2 JSON-Blöcke auslesen (29.09., Soll 4\,h / Ist 4\,h)}
+Die Vorgabe meines Betreuers war, die Verarbeitung über Bash-Skripte laufen zu lassen.
+Ein weiterer Mitarbeiter hatte mir empfohlen, komplett auf Python umzusteigen, weil die API sowieso in Python geschrieben ist.
+Ich bin bei der Vorgabe geblieben und habe nur das Auslesen der JSON-Blöcke als Python-Teil in das Bash-Skript \texttt{export\_graph\_data.sh} eingebaut, so wie es im Antrag geplant war.
+Ich hatte mich dagegen entschieden gehabt, da ich so viel wie möglich in der Zeit schaffen wollte und nicht Zeit damit verschwenden wollte mich damit vertraut zu machen wie ich das in Python umsetzten kann.
+Der Python-Teil geht jede \texttt{README.md} durch, sammelt die Zeilen zwischen \texttt{<!---} und \texttt{--->} und wandelt sie mit \texttt{json.loads} um.
+Ist der Block kaputt oder fehlt er, wird die Challenge übersprungen, statt dass das ganze Skript abbricht.
+Übernommen werden \texttt{id}, \texttt{teaches}, \texttt{keywords}, \texttt{author}, \texttt{first\_used} und \texttt{depends\_on}.
+Weil manche Repositories \texttt{firstused} und andere \texttt{first\_used} schreiben, liest das Skript beide Varianten und speichert sie einheitlich als \texttt{firstused}.
+
+\subsubsection{AP 4.3 JSON erzeugen und validieren (30.09., Soll 3\,h / Ist 3\,h)}
+Aus den ausgelesenen Daten erzeugt das Skript die \texttt{graph-data.json} mit \texttt{nodes} und \texttt{edges}. Jede ID wird nur einmal als Node eingetragen.
+In der Einarbeitung war mir aufgefallen, dass in manchen Kanten normale Texte statt IDs standen. Deshalb nimmt die Pipeline als Abhängigkeit nur noch Werte an, die dem UUID-Format entsprechen, alles andere wird ausgegeben und übersprungen.
+Zum Schluss schreibt das Skript die Anzahl der Nodes und Edges in eine Statistik-Datei. Diese Zahlen habe ich später im Test mit Neo4j verglichen.
+
+\subsection{Implementierung Neo4j und API (Soll 15\,h / Ist 16\,h)}
+
+\subsubsection{AP 5.1 Neo4j und Import (01.--02.10., Soll 5\,h / Ist 6\,h)}
+Neo4j läuft als Container im internen Netz \texttt{backendnetwork}, diesmal ohne offenen Port nach außen. Das Skript \texttt{load\_neo4j.sh} lädt die \texttt{graph-data.json} und legt mit \texttt{MERGE} die Knoten an, damit bei einem erneuten Import nichts doppelt entsteht.
+Beim ersten Import gab es einen Fehler bei den Beziehungen: Manche Kanten sollten angelegt werden, obwohl einer der beiden Knoten noch nicht existierte. Gelöst habe ich das mit einem Import in zwei Schritten, erst alle Knoten und danach alle Kanten.
+Weil die Datenbank keinen offenen Port hat, läuft das Skript im API-Container (Auszug in Anhang~\ref{anh:code}).
+
+\subsubsection{AP 5.2 FastAPI-Grundgerüst (02.10. und 05.10., Soll 4\,h / Ist 3\,h)}
+Die API habe ich mit FastAPI in einer eigenen \texttt{venv} aufgebaut und nach Bereichen in eigene Router aufgeteilt. Die Rückgabewerte sind direkt mit Pydantic-Schemas typisiert. Die einfache Typisierung mit \texttt{Dict[str, Any]} war mir zu unübersichtlich, weshalb ich jede Antwort als eigene Klasse definiert habe. So sieht man pro Endpunkt direkt, welche Daten zurückkommen.
+Die Cypher-Queries habe ich in eigene Dateien ausgelagert, damit klar erkennbar ist, was die einzelnen Endpunkte machen. Das hatte mir mein Betreuer im Feedback während der Einarbeitung empfohlen.
+
+\subsubsection{AP 5.3 Endpunkte (06.10., Soll 4\,h / Ist 3\,h)}
+Umgesetzt habe ich die Endpunkte für Graph, Liste, Abhängigkeiten, den Teilgraphen zwischen Start und Ziel (\texttt{shortestPath}), Keywords und Challenges nach Keyword sowie die Status- und Admin-Endpunkte. Jeden Endpunkt habe ich einzeln mit \texttt{curl} und über \texttt{/docs} getestet (Übersicht in Anhang~\ref{anh:endpunkte}).
+
+\subsubsection{AP 5.4 Rückgabedaten und Challenge-Info (07.10. und 09.10., Soll 2\,h / Ist 4\,h)}
+Am 07.10. habe ich die Rückgabedaten so aufbereitet, dass das Frontend sie direkt nutzen kann.
+Die README wurde soweit aufbereitet das sie direkt in der HTML per Skript und Markdown import die Informationen anzeigt.
+
+\subsubsection{Abweichung vom Antrag:}
+Beim Vorbereiten der Detailansicht ist mir aufgefallen, dass der JSON-Kommentarblock nur Metadaten enthält.
+Die eigentliche Beschreibung der Challenge steht im Fließtext der README.
+Damit die Detailansicht die Beschreibung zeigen kann, habe ich am 09.10. PostgreSQL als dritten Container eingebunden, ebenfalls ohne offenen Port.
+Die Texte habe ich bewusst nicht in Neo4j gespeichert, weil Neo4j nur die Struktur des Graphen abbilden soll und für längere Texte und Dateien eine relationale Datenbank besser passt.
+Das Skript \texttt{load\_postgres.sh} liest README-Texte und Assets aus den geklonten Repositories und speichert sie.
+Über \texttt{GET /challenges/\{id\}/content} holt sich das Frontend die Beschreibung.
+
+\subsection{Implementierung Frontend (Soll 11\,h / Ist 12\,h)}
+
+\subsubsection{AP 6.1 Grundstruktur (07.--08.10., Soll 3\,h / Ist 4\,h)}
+Ich habe ein neues Angular-Projekt aufgesetzt, mit einem Main-Layout, Routing und einer Navbar mit Logo, Suchleiste und mobilem Menü.
+Für die HTTP-Anbindung habe ich mit \texttt{ng-openapi-gen} aus der OpenAPI-Spezifikation der FastAPI einen typisierten API-Client generiert. Ändert sich die API, generiere ich den Client einfach neu, statt die Services von Hand anzupassen. Darüber liegt mein eigener \texttt{STEMgraphApiService}, damit die Komponenten nur mit diesem Service sprechen und die generierten Funktionsnamen nicht kennen müssen.
+Für Admins zeigt die Navbar den Status von API und Datenbank an.
+
+\subsubsection{AP 6.2 Graphansicht (09.10. und 13.10., Soll 3\,h / Ist 4\,h)}
+Die Graphansicht ist ein 3D-Cluster-Graph mit \texttt{three.js}. Die Nodes werden nach Keywords gruppiert und visuell voneinander abgegrenzt, die Abhängigkeiten bleiben als Kanten sichtbar. Beim Drüberfahren zeigt ein Tooltip Titel, Keywords und einen Ausschnitt der Beschreibung, Admins sehen zusätzlich Autor und Erstellungsdatum.
+Die Graphansicht hat eine Stunde länger gedauert, da ich mit three.js noch nicht so viel gearbeitet hatte und die Fehlerbehebung Zeitaufwändig war.
+
+
+\subsubsection{AP 6.3 Liste, Filter und Detailansicht (14.--15.10., Soll 5\,h / Ist 4\,h)}
+Die Listenansicht zeigt ID, Titel und Keywords, für Admins zusätzlich Autor und Erstellungsdatum.
+Mit der Keyword-Filterung kann man sich nur die Challenges zu einem Keyword anzeigen lassen, zum Beispiel alle Challenges mit dem Keyword \texttt{linux}.
+Die Detailansicht zeigt die Beschreibung, die Abhängigkeiten und die Keywords in einem Carousel.
+In der Mitte steht die ausgewählte Challenge, links ihre Voraussetzungen und rechts die Challenges, die darauf aufbauen. Wählt man im Graphen eine Challenge aus, öffnet sich direkt das Carousel.
+Eine eigene Keyword-Seite hatte ich zusätzlich geplant. Die habe ich im Projektzeitraum nicht mehr geschafft, weil die Graphansicht länger gedauert hat.
+Die Muss-Anforderung erfüllt die Keyword-Filterung trotzdem.
+
+Screenshots der Anwendung stehen in Anhang~\ref{anh:screenshots}.
+
+\subsection{Test (Soll 7\,h / Ist 7\,h)}
+
+Getestet habe ich in drei Stufen, das Vorgehen und alle Testfälle stehen in Anhang~\ref{anh:testkonzept}.
+
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+  \item \textbf{16.10. Datenpipeline und Import (3\,h):} Ich habe verglichen, ob die Anzahl der Challenges und Abhängigkeiten in der \texttt{graph-data.json} und in Neo4j gleich ist.
+  Dabei sind in Neo4j weniger Kanten angekommen, als in der JSON stehen. Der Import legt eine Kante nur an, wenn beide Challenges existieren, fehlerhafte Verweise landen also nicht in der Datenbank.
+  \item \textbf{19.10. API (3\,h):} Ich habe die Rückgabedaten aller Endpunkte getestet, auch was passiert, wenn eine \texttt{id} nicht existiert.
+  Alle Endpunkte haben Daten im richtigen Schema geliefert.
+  \item \textbf{19.--20.10. Frontend (1\,h):} Ich habe die Darstellung auf verschiedenen Bildschirmgrößen getestet und das Verhalten, wenn die API nicht erreichbar ist.
+\end{itemize}
+
+\textbf{Fehlerbehebung:} Beim Test des Frontends hatte ich einmal vergessen, den Neo4j-Container zu starten. Die Statusanzeige hat mir nur gezeigt, dass die API erreichbar ist, und ich habe erst suchen müssen, warum keine Daten ankommen.
+Deshalb habe ich die Fehlerbehandlung verbessert: Ein eigener Service prüft zuerst den \texttt{/healthcheck} und danach den \texttt{/databasecheck} und zeigt getrennt an, ob die API und die Datenbank erreichbar sind.
+Danach habe ich den Test wiederholt.
+
+\textbf{Nachtest:} Weil ich die Ausgaben aus dem Projekt nicht gespeichert hatte, habe ich am 03.11. alle Testfälle wiederholt (Testprotokoll in Anhang~\ref{anh:testkonzept}). Die dabei gefundenen Fehler habe ich am 04.11., also nach Projektabschluss, behoben.
+
+\subsection{Abnahme und Übergabe (Soll 3\,h / Ist 3\,h)}
+
+Am 23.10. habe ich die Anwendung meinem Betreuer vorgestellt.
+Bei der technischen Übergabe habe ich gezeigt, wie man alles startet, die Daten lädt und aktualisiert.
+Danach folgte die Abschlussbesprechung.
+Das Übergabeprotokoll steht in Anhang~\ref{anh:uebergabe}, die Admin-Dokumentation in Anhang~\ref{anh:admin}.
+Mein Betreuer war sichtlich begeistert von der Startseite des Frontends und fand die Idee gut, Studenten damit neugierig zu machen. Zusätzlich fand er es sehr gut, die \texttt{README} auszulesen und in die Detailansicht einzubinden, statt nur mit einem Link auf das Repository zu verweisen.
+Gerne hätte er noch das Server-Deployment, die Anmeldung mit Keycloak und die Keyword-Seite gehabt. Deployment und Keycloak hätte ich mit Kollegen umsetzen sollen, die selbst in der Prüfungsvorbereitung waren, deshalb hat es zeitlich nicht gepasst. Abgenommen wurde mit diesen offenen Punkten.

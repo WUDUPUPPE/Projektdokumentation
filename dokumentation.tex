@@ -16,6 +16,10 @@
 \usepackage{tabularx}
 \usepackage{array} 
 \usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{parskip}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hsize=#1\hsize}X}
 \onehalfspacing % 1,5 facher Zeilenabstand (Standard IHK)
 
 % --- Kopf- und Fußzeilen einrichten (gilt für alle Seiten außer Titelseite) ---
@@ -25,7 +29,7 @@
 % Kopfzeile
 \fancyhead[L]{%
   \textbf{\MakeUppercase{STEMgraph}}\\
-API-gestützten Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern-Repositories
+API-gestützte Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern-Repositories
 }
 \fancyhead[R]{%
   \raisebox{1\height}{\includegraphics[height=0.47cm]{Bilder/AutoInternLogo.png}}%
@@ -39,7 +43,7 @@ API-gestützten Webanwendung zur Visualisierung von Abhängigkeiten zwischen Ler
 \fancyfoot[L]{Tejani Ken Awudu Mohammed}   % NEU
 \fancyfoot[C]{\thepage}                    % wie bisher
 
-\setlength{\headheight}{0.8cm} % Erhöht den Platz für die Kopfzeile (wegen Logo)
+\setlength{\headheight}{32pt} % Erhöht den Platz für die Kopfzeile (wegen Logo)
 \setlength{\footskip}{0.9cm}   % Erhöht den Abstand zwischen Text und Fußzeile (wegen zusätzlicher Linie)
 
 
@@ -117,6 +121,7 @@ Wiebke Weuster \\
 \input{einleitung.tex}
 \input{projekplanung.tex}
 \input{durchführung.tex}
+\input{abschluss.tex}
 
 \newpage
 \appendix

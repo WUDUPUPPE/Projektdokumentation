@@ -1,0 +1,76 @@
+\section{Projektplanung}
+\label{anh:planung}
+
+\subsection{Zeitplanung}
+\label{anh:zeitplan}
+
+\noindent
+{\small
+\begin{tabularx}{\textwidth}{L{0.3} | L{2.3} | L{0.4}}
+  \textbf{Nr.} & \textbf{Phase/Arbeitspaket} & \textbf{Soll} \\
+  \hline
+  1 & \textbf{Analysephase} & \textbf{8\,h} \\
+  1.1 & GitHub-Repositories, JSON-Kommentarblöcke und Neo4j-Struktur analysieren & 3\,h \\
+  1.2 & Anforderungen an Datenpipeline, API, Frontend und Projektumfang abstimmen & 3\,h \\
+  1.3 & IST-Zustand, SOLL-Konzept und Projektabgrenzung festlegen & 2\,h \\
+  \hline
+  2 & \textbf{Planungsphase} & \textbf{5\,h} \\
+  2.1 & Ressourcenplanung für Zeit, Sachmittel und Durchführung & 2\,h \\
+  2.2 & Wirtschaftlichkeitsbetrachtung & 3\,h \\
+  \hline
+  3 & \textbf{Entwurfsphase} & \textbf{8\,h} \\
+  3.1 & Datenfluss und einheitliche JSON-Struktur entwerfen & 2\,h \\
+  3.2 & Neo4j-Graphdatenmodell und Importverfahren entwerfen & 2\,h \\
+  3.3 & REST-API und Endpunkte entwerfen & 2\,h \\
+  3.4 & Frontend-Ansichten, Navigation und Testkonzept entwerfen & 2\,h \\
+  \hline
+  4 & \textbf{Implementierung Datenpipeline} & \textbf{11\,h} \\
+  4.1 & Bash-Skript zum Herunterladen und Aktualisieren der Repositories & 4\,h \\
+  4.2 & Python-Skript zum Auslesen der JSON-Kommentarblöcke & 4\,h \\
+  4.3 & Einheitliche JSON-Datei erzeugen und validieren & 3\,h \\
+  \hline
+  5 & \textbf{Implementierung Neo4j und API} & \textbf{15\,h} \\
+  5.1 & Neo4j einbinden, Challenges und Abhängigkeiten importieren & 5\,h \\
+  5.2 & REST-API mit FastAPI und Neo4j-Anbindung & 4\,h \\
+  5.3 & Endpunkte für Graph-, Listen-, Filter- und Detaildaten & 4\,h \\
+  5.4 & Rückgabedaten für das Frontend aufbereiten & 2\,h \\
+  \hline
+  6 & \textbf{Implementierung Frontend} & \textbf{11\,h} \\
+  6.1 & Grundstruktur, Navigation und HTTP-Anbindung & 3\,h \\
+  6.2 & Graphansicht mit \texttt{three.js} & 3\,h \\
+  6.3 & Listenansicht, Keyword-Filter und Detailansicht & 5\,h \\
+  \hline
+  7 & \textbf{Testphase} & \textbf{7\,h} \\
+  7.1 & Datenpipeline, JSON-Daten und Neo4j-Import testen und vergleichen & 3\,h \\
+  7.2 & REST-API und Rückgabedaten testen & 2\,h \\
+  7.3 & Frontend-Darstellung testen, Fehler korrigieren und erneut prüfen & 2\,h \\
+  \hline
+  8 & \textbf{Abnahme und Übergabe} & \textbf{3\,h} \\
+  8.1 & Anwendung vorstellen, technische Übergabe und Abschlussbesprechung & 3\,h \\
+  \hline
+  9 & \textbf{Dokumentation} & \textbf{12\,h} \\
+  9.1 & Projektdokumentation, technische Unterlagen und Testprotokoll erstellen & 12\,h \\
+  \hline
+  & \textbf{Gesamt} & \textbf{80\,h} \\
+  \hline
+\end{tabularx}
+}
+
+\clearpage
+\subsection{Netzplan}
+\label{anh:netzplan}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Bilder/netzplan.png}
+  \caption{Netzplan mit Soll-Zeiten in Stunden}
+\end{figure}
+
+\subsection{Gantt-Diagramm}
+\label{anh:gantt}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Bilder/gantt-diagramm.png}
+  \caption{Gantt-Diagramm (Ist) vom 21.09. bis 26.10.2026}
+\end{figure}

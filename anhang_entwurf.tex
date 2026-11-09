@@ -1,0 +1,76 @@
+\section{Fachkonzept (Entwurf)}
+\label{anh:entwurf}
+
+\subsection{Systemarchitektur}
+\label{anh:architektur}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{Bilder/systemarchitektur.png}
+  \caption{Systemarchitektur von STEMgraph}
+\end{figure}
+
+\subsection{Datenfluss}
+\label{anh:datenfluss}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{Bilder/Datenfluss.png}
+  \caption{Datenfluss von den Repositories bis zum Frontend}
+\end{figure}
+
+\clearpage
+\subsection{Aktivitätsdiagramm der Datenpipeline}
+\label{anh:aktivitaet}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\textwidth]{Bilder/aktivitaet.png}
+  \caption{Ablauf von den Repositories bis zum Import in Neo4j und PostgreSQL}
+\end{figure}
+
+\subsection{Use-Case-Diagramm}
+\label{anh:usecase}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.69\textwidth]{Bilder/usecase.png}
+  \caption{Anwendungsfälle von Nutzer und Admin im Projektzeitraum}
+\end{figure}
+
+Im Projektzeitraum gab es noch kein Login. Die Admin-Ansicht wurde über ein Flag (\texttt{isAdmin}) im Frontend gesteuert.
+
+\subsection{Übersicht der API-Endpunkte}
+\label{anh:endpunkte}
+
+\noindent
+\begin{tabularx}{\textwidth}{L{0.5} | L{1.4} | L{1.1}}
+  \textbf{Router} & \textbf{Endpunkt} & \textbf{Rückgabe (Pydantic)} \\
+  \hline
+  Graph & \texttt{GET /graph} & \texttt{GraphResponse} \\
+        & \texttt{GET /graph/challenges/depends-on?id=} & \texttt{DependencyGraphResponse} \\
+        & \texttt{GET /subgraph?start=\&end=} & \texttt{SubgraphGraphResponse} \\
+        & \texttt{GET /challenges/neighbors?id=} & \texttt{NeighborsResponse} \\
+  \hline
+  Liste & \texttt{GET /list} & \texttt{list[ChallengeListResponse]} \\
+        & \texttt{GET /list/challenges/depends-on?id=} & \texttt{list[DependencyResponse]} \\
+        & \texttt{GET /sublist?start=\&end=} & \texttt{list[SubgraphListResponse]} \\
+  \hline
+  Keywords & \texttt{GET /keywords/list} & \texttt{KeywordListResponse} \\
+           & \texttt{GET /keywords/challenges/list?kw=} & \texttt{ChallengesByKeywordListResponse} \\
+           & \texttt{GET /keywords/graph} & \texttt{KeywordGraphResponse} \\
+           & \texttt{GET /keywords/challenges/graph?kw=} & \texttt{ChallengesByKeywordGraphResponse} \\
+  \hline
+  Inhalte & \texttt{GET /challenges/\{id\}/content} & \texttt{ChallengeContentResponse} \\
+          & \texttt{GET /challenges/\{id\}/assets/\{file\_name\}} & Datei (Asset) \\
+  \hline
+  Status & \texttt{GET /healthcheck} & \texttt{HealthcheckResponse} \\
+         & \texttt{GET /databasecheck} & \texttt{DatabasecheckResponse} \\
+  \hline
+  Admin* & \texttt{POST /admin/update-challenges} & \texttt{ManuallyStartResponse} \\
+         & \texttt{GET /admin/update-status} & \texttt{UpdateStatusResponse} \\
+         & \texttt{GET /admin/schedule} & \texttt{ScheduleResponse} \\
+\end{tabularx}
+
+\medskip
+\small{* Die Admin-Endpunkte brauchen den Header \texttt{x-api-key}. Die Endpunkte habe ich im Projekt umgesetzt, die Admin-Oberfläche in der Website dazu erst nach Projektabschluss fertiggestellt (siehe Abschnitt 1.5).}

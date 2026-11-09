@@ -1,0 +1,65 @@
+\section{Abschluss}
+
+\subsection{Soll-Ist-Vergleich}
+
+\noindent
+\begin{tabularx}{\textwidth}{L{1.6} | L{0.45} | L{0.45} | L{0.5}}
+  \textbf{Phase} & \textbf{Soll} & \textbf{Ist} & \textbf{Differenz} \\
+  \hline
+  Analyse & 8\,h & 7\,h & $-1$\,h \\
+  Planung & 5\,h & 5\,h & 0\,h \\
+  Entwurf & 8\,h & 9\,h & $+1$\,h \\
+  Implementierung Datenpipeline & 11\,h & 10\,h & $-1$\,h \\
+  Implementierung Neo4j und API & 15\,h & 16\,h & $+1$\,h \\
+  Implementierung Frontend & 11\,h & 12\,h & $+1$\,h \\
+  Test & 7\,h & 7\,h & 0\,h \\
+  Abnahme und Übergabe & 3\,h & 3\,h & 0\,h \\
+  Dokumentation & 12\,h & 11\,h & $-1$\,h \\
+  \hline
+  \textbf{Gesamt} & \textbf{80\,h} & \textbf{80\,h} & \textbf{0\,h} \\
+\end{tabularx}
+
+\medskip
+Die 80 Stunden habe ich eingehalten, nur die Verteilung war anders als geplant.
+Die Datenpipeline und die Analyse gingen schneller, weil ich mich in der Einarbeitung schon mit den Repositories und Skripten beschäftigt hatte.
+Länger gedauert haben der Entwurf für die Sphere und Cluster-Graph, die API wegen der zusätzlichen PostgreSQL-Datenbank für die Beschreibungen und das Frontend wegen der Graphansicht.
+Die fehlende Zeit habe ich bei der Dokumentation wieder eingespart.
+
+\medskip
+\noindent
+\begin{tabularx}{\textwidth}{L{0.25} | L{1.75} | L{1.0}}
+  \textbf{Nr.} & \textbf{Muss-Kriterium} & \textbf{Ergebnis} \\
+  \hline
+  M1 & Repositories werden automatisch geladen und aktualisiert & erfüllt (T1) \\
+   \hline
+  M2 & Einheitliche \texttt{graph-data.json} mit gültigen IDs & teilweise, ungültige Verweise aus READMEs (T2) \\
+   \hline
+  M3 & Anzahl in JSON und Neo4j stimmt überein & Knoten ja, 7 Kanten verworfen (T3) \\
+   \hline
+  M4 & API liefert alle Daten, ungültige IDs werden abgefangen & erfüllt, 500er nachträglich behoben (T4--T5) \\
+   \hline
+  M5 & Frontend zeigt Graph, Liste, Filter und Detailansicht & erfüllt (T6--T8) \\
+   \hline
+\end{tabularx}
+
+
+\subsection{Wirtschaftlichkeit}
+
+Die Kosten sind wie geplant angefallen (siehe 2.4). Ob die 10\,\% Einsparung erreicht werden, lässt sich erst messen, wenn die nächsten Mitarbeiter mit STEMgraph eingearbeitet werden.
+
+\subsection{Fazit}
+
+Das Projekt habe ich im geplanten Rahmen von 80 Stunden abgeschlossen, und die Muss-Kriterien aus dem Antrag sind umgesetzt. Bei M2 und M3 bleiben Abweichungen, die an fehlerhaften Einträgen in den Repositories liegen und nicht am Import.
+Für mich war fast alles komplettes Neuland, außer Sachen wie der Navbar, dem Logo oder dem Menü.
+Gut lief die Umsetzung der API mit den Queries, in die Typisierung mit Pydantic musste ich mich aber erst reinfuchsen. Schwierig waren die Graphansicht mit der Physik, die richtige Positionierung des Canvas und die Pointer-Listener richtig zu setzen, und allgemein die Fehlersuche.
+Gelernt habe ich einiges, auch wenn ich es noch mehr verinnerlichen muss, aber das kommt mit der Zeit.
+Nach dem Projekt ist mir aufgefallen, dass in der API die Kantenrichtung an einer Stelle vertauscht war. Daraus habe ich gelernt, die Richtung einer Beziehung einmal festzulegen und überall gleich zu verwenden.
+Beim Nachtest habe ich gemerkt, dass ich jeden Endpunkt einzeln testen muss, weil ein Ersatzweg im Frontend einen Fehler verdecken kann.
+
+\subsection{Ausblick}
+
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+  \item \textbf{Keycloak und Deployment:} Das Login mit \texttt{localStorage} ist nur für die Präsentation, die sichere Anmeldung übernimmt das Unternehmen. Den Serverbetrieb habe ich in einer Linux-VM vorbereitet.
+  \item \textbf{Daten und Validierung:} Die fehlerhaften \texttt{depends\_on}-Einträge passt der Betrieb an. Der Export soll die IDs auf das UUID-Format prüfen und der Import die verworfenen Kanten melden.
+  \item \textbf{Mobile Ansicht:} Auf dem Handy verdeckt die Suchleiste das Menü.
+\end{itemize}

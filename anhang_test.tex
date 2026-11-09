@@ -1,0 +1,33 @@
+\section{Testkonzept und Testprotokoll}
+\label{anh:testkonzept}
+
+\textbf{Vorgehen:} Getestet habe ich in drei Stufen, jeweils nach der Implementierung: erst Datenpipeline und Import, dann die API, zuletzt das Frontend. Jede Stufe baut auf den Daten der vorherigen auf. Ein Fehler wird deshalb dort behoben, wo er entsteht, und danach erneut getestet.
+
+\textbf{Testumgebung:} Linux-Laptop vom Betrieb mit Docker Compose (Neo4j, PostgreSQL, API), Angular-Frontend im Browser. Getestet habe ich selbst.
+
+\textbf{Testdaten:} Die echten Challenge-Repositories der Organisation STEMgraph, keine Testdaten.
+
+\textbf{Durchführung:} Die Tests habe ich im Projekt vom 16. bis 20.10. gemacht. Die Ergebnisse unten stammen aus dem Nachtest am 03.11. mit dem aktuellen Datenstand (181 Challenges), weil ich die Ausgaben aus dem Projekt nicht gespeichert hatte. Die gefundenen Fehler habe ich am 04.11. behoben und erneut getestet.
+
+\medskip
+\noindent
+\begin{tabularx}{\textwidth}{L{0.4} | L{1.6} | L{1.3} | L{0.7}}
+  \textbf{Nr.} & \textbf{Testfall} & \textbf{Erwartetes Ergebnis} & \textbf{Ergebnis} \\
+  \hline
+  T1 & Update lädt alle Repositories & alle Repositories lokal vorhanden & bestanden: 7 neu geklont, Rest aktuell; 1 Repo nicht erreichbar, Warnung, Skript läuft weiter
+  \\ \hline
+  T2 & Validierung der \texttt{graph-data.json} & keine Kante ohne gültige ID & teilweise: 7 Kanten mit ungültigem Verweis (Keywords statt UUID, Tippfehler, fehlende Repos)
+  \\ \hline
+  T3 & Anzahl Nodes/Edges in JSON und Neo4j vergleichen & gleiche Anzahl & teilweise: Knoten 181 = 181; Kanten 222 zu 215, die 7 ungültigen werden beim Import verworfen
+  \\ \hline
+  T4 & \texttt{GET /graph} aufrufen & bestanden: HTTP 200, 181 Nodes / 215 Edges wie in Neo4j
+  \\ \hline
+  T5 & Endpunkt mit nicht existierender \texttt{id} (Negativtest) & nicht bestanden: \texttt{/content} lieferte 500; nach Fix 404 \glqq README not found\grqq{}
+  \\ \hline
+  T6 & Frontend bei nicht erreichbarer API & bestanden: roter Status \glqq API unreachable\grqq{}, keine Daten, kein Absturz
+  \\ \hline
+  T7 & Keyword-Filter, z.\,B. \texttt{linux} & bestanden nach Fix: 17 Challenges, \texttt{Linux} und \texttt{linux} werden zusammengefasst
+  \\ \hline
+  T8 & Darstellung auf Mobil- und Desktopgröße & teilweise: Ansichten nutzbar, auf dem Handy verdeckt die Suchleiste das Menü
+  \\ \hline
+\end{tabularx}

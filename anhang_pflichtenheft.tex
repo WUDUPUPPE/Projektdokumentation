@@ -1,0 +1,92 @@
+\section{Pflichtenheft}
+\label{anh:pflichtenheft}
+
+\subsection*{1 Zielbestimmung}
+
+\textbf{IST-Zustand:} Die Lerninhalte von STEMgraph liegen verteilt in mehreren GitHub-Repositories. Metadaten und Abhängigkeiten stehen in einem JSON-Kommentarblock in der \texttt{README.md} jeder Challenge. Eine zentrale Auswertung oder Darstellung der Abhängigkeiten gibt es nicht.
+
+\textbf{SOLL-Zustand:} Eine API-gestützte Webanwendung bereitet die Lerninhalte automatisiert auf, speichert sie als Graph und stellt die Abhängigkeiten zwischen den Challenges übersichtlich dar.
+
+\medskip
+\noindent
+\begin{tabularx}{\textwidth}{L{0.2} | L{1.8}}
+  \textbf{Nr.} & \textbf{Musskriterien} \\
+  \hline
+  M1 & Alle Challenge-Repositories werden automatisch geladen und aktualisiert. \\
+  M2 & Die Metadaten liegen in einer einheitlichen \texttt{graph-data.json}, jede Kante zeigt auf eine gültige ID. \\
+  M3 & Anzahl der Challenges und Abhängigkeiten in JSON und Neo4j stimmt überein. \\
+  M4 & Die API liefert Graph-, Listen-, Keyword- und Detaildaten, ungültige IDs werden abgefangen. \\
+  M5 & Das Frontend zeigt Graph, Liste, Keyword-Filter und Detailansicht mit den API-Daten. \\
+  \hline
+  \textbf{Nr.} & \textbf{Wunschkriterien} \\
+  \hline
+  W1 & Eigene Keyword-Seite mit Übersicht aller Keywords (im Projekt nicht umgesetzt, siehe Soll-Ist-Vergleich). \\
+  W2 & Startseite mit einer 3D-Ansicht aller Challenges als Kugel (Sphere). \\
+  \hline
+  \textbf{Nr.} & \textbf{Abgrenzungskriterien} \\
+  \hline
+  A1 & Keine Erstellung oder Pflege der Lerninhalte und Challenges. \\
+  A2 & Keine Benutzerverwaltung mit Login und Registrierung, keine Anbindung an Keycloak. \\
+  A3 & Keine mobile Anwendung und keine Statistik über Lernfortschritte. \\
+  A4 & Keine Auslegung für eine große Anzahl gleichzeitiger Nutzer. \\
+  A5 & Kein Deployment auf einem Produktivserver und keine Pflege nach der Übergabe. \\
+\end{tabularx}
+
+\subsection*{2 Produkteinsatz}
+
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+  \item \textbf{Anwendungsbereich:} Einarbeitung neuer Mitarbeiter bei der Auto-Intern GmbH und Zugang für Studierende zu technischen Lerninhalten.
+  \item \textbf{Zielgruppen:} Nutzer (neue Mitarbeiter, Studierende) und Admins (Betreuer des Projekts).
+  \item \textbf{Betriebsbedingungen:} Betrieb in Docker-Containern im internen Netz. Nach außen ist nur die API erreichbar.
+\end{itemize}
+
+\subsection*{3 Produktumgebung}
+
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+  \item \textbf{Software:} Docker und Docker Compose, Neo4j 5.11, PostgreSQL 16, Python 3.13 mit FastAPI und Pydantic, Angular mit TypeScript und \texttt{three.js}, Bash.
+  \item \textbf{Hardware:} Linux-Rechner bzw. Server mit Docker, Client mit aktuellem Webbrowser.
+  \item \textbf{Schnittstellen:} GitHub (Laden der Repositories), REST-API mit JSON-Antworten und OpenAPI-Spezifikation.
+\end{itemize}
+
+\subsection*{4 Produktfunktionen}
+
+\noindent
+\begin{tabularx}{\textwidth}{L{0.25} | L{1.75}}
+  \textbf{Nr.} & \textbf{Funktion} \\
+  \hline
+  /F10/ & Alle Challenge-Repositories klonen bzw. aktualisieren (\texttt{get\_all\_challenges.sh}). \\
+    \hline
+  /F20/ & JSON-Kommentarblöcke auslesen und als \texttt{graph-data.json} mit \texttt{nodes} und \texttt{edges} speichern, ungültige Kanten verwerfen (\texttt{export\_graph\_data.sh}). \\
+    \hline
+  /F30/ & Challenges als Knoten und Abhängigkeiten als \texttt{DEPENDS\_ON}-Kanten in Neo4j importieren, erst Knoten, dann Kanten (\texttt{load\_neo4j.sh}). \\
+    \hline
+  /F40/ & README-Inhalte und Assets in PostgreSQL speichern (\texttt{load\_postgres.sh}). \\
+    \hline
+  /F50/ & REST-API mit Endpunkten für Graph, Liste, Abhängigkeiten, Teilgraph, Keywords, Inhalte und Status bereitstellen. \\
+    \hline
+  /F60/ & Graphansicht als 3D-Cluster-Graph, nach Keywords gruppiert, mit Tooltip beim Überfahren. \\
+    \hline
+  /F70/ & Listenansicht aller Challenges mit Keyword-Filter und Suche. \\
+    \hline
+  /F80/ & Detailansicht im Carousel: links die Voraussetzungen, in der Mitte die Challenge, rechts die darauf aufbauenden Challenges. \\
+    \hline
+  /F90/ & Admins sehen zusätzlich Autor, Erstellungsdatum und den Status der API. \\
+    \hline
+\end{tabularx}
+
+\subsection*{5 Produktdaten}
+
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+  \item \textbf{/D10/ Challenge:} \texttt{id} (UUID), \texttt{teaches}, \texttt{keywords}, \texttt{author}, \texttt{firstused}.
+  \item \textbf{/D20/ Abhängigkeit:} \texttt{source} (vorausgesetzte Challenge), \texttt{target} (darauf aufbauende Challenge).
+  \item \textbf{/D30/ Inhalt:} README-Text und Assets einer Challenge.
+\end{itemize}
+
+\subsection*{6 Qualitätsanforderungen}
+
+\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
+  \item \textbf{Sicherheit:} Datenbanken ohne offene Ports, Zugriff nur über die API.
+  \item \textbf{Korrektheit:} Typisierte Rückgaben (Pydantic, TypeScript), Kantenrichtung in allen Schichten einheitlich.
+  \item \textbf{Wartbarkeit:} Trennung von Datenpipeline, Datenbank, API und Frontend, ausgelagerte Queries, generierter API-Client.
+  \item \textbf{Benutzbarkeit:} Responsive Darstellung auf verschiedenen Bildschirmgrößen, verständliche Meldung, wenn die API nicht erreichbar ist.
+\end{itemize}
