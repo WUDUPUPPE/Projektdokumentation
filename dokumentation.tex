@@ -10,6 +10,10 @@
 % --- Pakete für Layout und Bilder ---
 \usepackage{fancyhdr}
 \usepackage{graphicx}
+\usepackage{tikz} % für den Screenshot auf dem Deckblatt
+\usetikzlibrary{fadings}
+% Deckblatt-Variante: 1 = schlicht mit kleinem Bild, 2 = Screenshot-Band, 3 = ganzer Screenshot
+\newcommand{\deckblatt}{2}
 \usepackage{geometry}
 \geometry{a4paper, top=3cm, bottom=2cm, left=2cm, right=2cm} % mehr Platz oben für Kopfzeile
 \usepackage{setspace}
@@ -77,9 +81,11 @@ API-gestützte Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern
 {\Large Abgabedatum:} \\
 \vspace{0.4cm}
 {\large Essen, den 30.11.2026} \\
+% Projekttitel (Variante oben in der Präambel über \deckblatt wählen)
+\ifcase\deckblatt
+\or
+% 1 = schlicht
 \vspace{2cm}
-
-% Projekttitel
 {\LARGE \underline{Thema der Projektdokumentation:}} \\ 
 \vspace{0.9cm}
 {\LARGE \textbf{STEMgraph}} \\ 
@@ -88,6 +94,39 @@ API-gestützte Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern
 \vspace{0.6cm}
 \includegraphics[height=3.2cm]{Bilder/screen_sphere.jpg} \\
 \vspace{0.6cm}
+\or
+% 2 = Screenshot-Band
+\vspace{1cm}
+\vspace{0.4cm}
+\noindent\makebox[\textwidth][c]{%
+\begin{tikzpicture}
+  \begin{scope}
+    \clip (0,0) rectangle (\paperwidth,7.8cm);
+    \node[anchor=north west, inner sep=0] at (0,9.9cm) {\includegraphics[width=\paperwidth]{Bilder/screen_sphere.jpg}};
+    \fill[black, opacity=0.05] (0,0) rectangle (\paperwidth,6.4cm);
+  \end{scope}
+  \node[text=white, align=center, text width=0.8\paperwidth] at ({0.5\paperwidth},4cm) {%
+    {\LARGE \underline{Thema der Projektdokumentation:}}\\[1cm]
+    {\fontsize{34}{40}\selectfont\textbf{STEMgraph}}\\[1cm]
+    {\Large Entwicklung einer API-gestützten Webanwendung zur Visualisierung\\von Abhängigkeiten zwischen Lern-Repositories}};
+\end{tikzpicture}}
+\vspace{0.2cm}
+\or
+% 3 = ganzer Screenshot
+\vspace{0.4cm}
+\begin{tikzpicture}
+  \begin{scope}
+    \clip[rounded corners=3mm] (0,0) rectangle (13.6cm,8.73cm);
+    \node[anchor=south west, inner sep=0] at (0,0) {\includegraphics[width=13.6cm]{Bilder/screen_sphere.jpg}};
+    \fill[black, opacity=0.8, path fading=north] (0,0) rectangle (13.6cm,4.9cm);
+  \end{scope}
+  \node[text=white, align=center, text width=13.2cm] at (6.8cm,2.2cm) {%
+    {\Large \underline{Thema der Projektdokumentation:}}\\[0.4cm]
+    {\fontsize{26}{32}\selectfont\textbf{STEMgraph}}\\[0.3cm]
+    {\normalsize Entwicklung einer API-gestützten Webanwendung zur Visualisierung\\von Abhängigkeiten zwischen Lern-Repositories}};
+\end{tikzpicture}
+\vspace{0.3cm}
+\fi
 
 % Persönliche Daten und Betriebe in drei Spalten
 \begin{tabular}{p{0.31\textwidth} | p{0.31\textwidth} | p{0.31\textwidth}}
