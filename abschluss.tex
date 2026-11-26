@@ -3,45 +3,64 @@
 \subsection{Soll-Ist-Vergleich}
 
 \noindent
-\begin{tabularx}{\textwidth}{L{1.6} | L{0.45} | L{0.45} | L{0.5}}
-  \textbf{Phase} & \textbf{Soll} & \textbf{Ist} & \textbf{Differenz} \\
+\rowcolors{2}{white}{tabzeile}
+\begin{tabularx}{\textwidth}{L{1.3} | L{0.35} | L{0.35} | L{0.45} | L{2.55}}
+  \rowcolor{tabkopf} \tk{Phase} & \tk{Soll} & \tk{Ist} & \tk{Diff.} & \tk{Begründung} \\
   \hline
-  Analyse & 8\,h & 7\,h & $-1$\,h \\
-  Planung & 5\,h & 5\,h & 0\,h \\
-  Entwurf & 8\,h & 9\,h & $+1$\,h \\
-  Implementierung Datenpipeline & 11\,h & 10\,h & $-1$\,h \\
-  Implementierung Neo4j und API & 15\,h & 16\,h & $+1$\,h \\
-  Implementierung Frontend & 11\,h & 12\,h & $+1$\,h \\
-  Test & 7\,h & 7\,h & 0\,h \\
-  Abnahme und Übergabe & 3\,h & 3\,h & 0\,h \\
-  Dokumentation & 12\,h & 11\,h & $-1$\,h \\
+  Analyse & 8\,h & 7\,h & \textcolor{gut}{$-1$\,h} & Struktur der Repositories aus der Einarbeitung bekannt \\
   \hline
-  \textbf{Gesamt} & \textbf{80\,h} & \textbf{80\,h} & \textbf{0\,h} \\
+  Planung & 5\,h & 5\,h & 0\,h & -- \\
+  \hline
+  Entwurf & 8\,h & 9\,h & \textcolor{schlecht}{$+1$\,h} & Entscheidung zwischen Sphere und Cluster-Graph \\
+  \hline
+  Implementierung Datenpipeline & 11\,h & 10\,h & \textcolor{gut}{$-1$\,h} & Aufbau des Bash-Skripts aus der Einarbeitung bekannt \\
+  \hline
+  Implementierung Neo4j und API & 15\,h & 16\,h & \textcolor{schlecht}{$+1$\,h} & zusätzliche PostgreSQL-Datenbank für die Beschreibungen \\
+  \hline
+  Implementierung Frontend & 11\,h & 12\,h & \textcolor{schlecht}{$+1$\,h} & Graphansicht mit \texttt{three.js}, aufwendige Fehlersuche \\
+  \hline
+  Test & 7\,h & 7\,h & 0\,h & -- \\
+  \hline
+  Abnahme und Übergabe & 3\,h & 3\,h & 0\,h & -- \\
+  \hline
+  Dokumentation & 12\,h & 11\,h & \textcolor{gut}{$-1$\,h} & Mehraufwand der anderen Phasen ausgeglichen \\
+  \hline
+  \rowcolor{tabsumme} \textbf{Gesamt} & \textbf{80\,h} & \textbf{80\,h} & \textbf{0\,h} & \\
 \end{tabularx}
 
 \medskip
-Die 80 Stunden habe ich eingehalten, nur die Verteilung war anders als geplant.
-Die Datenpipeline und die Analyse gingen schneller, weil ich mich in der Einarbeitung schon mit den Repositories und Skripten beschäftigt hatte.
-Länger gedauert haben der Entwurf für die Sphere und Cluster-Graph, die API wegen der zusätzlichen PostgreSQL-Datenbank für die Beschreibungen und das Frontend wegen der Graphansicht.
+Das Projekt wurde im Durchführungszeitraum vom 21.09. bis 26.10.2026 umgesetzt. Die 80 Stunden habe ich eingehalten, nur die Verteilung war anders als geplant.
+Die Analyse und die Datenpipeline gingen schneller, weil ich die Struktur der Repositories und den Aufbau der Skripte schon aus der Einarbeitung kannte.
+Im Entwurf musste ich mich entscheiden, ob die Graphansicht als Kugel (Sphere) oder als 3D-Cluster-Graph umgesetzt wird.
+Ich habe den Cluster-Graphen genommen, weil die Challenges dort nach Keywords gruppiert und die Abhängigkeiten besser zu erkennen sind.
+Die 3D-Sphere habe ich zusätzlich als Startseite eingeplant. Sie zeigt beim Einstieg alle Challenges auf einen Blick und macht neugierig. Das passt zum Ziel, Studierende auf die Open-Source-Arbeit aufmerksam zu machen.
+Bei Neo4j und API kam die zusätzliche PostgreSQL-Datenbank für die Beschreibungen hinzu, im Frontend hat die Graphansicht länger gedauert, weil ich mit \texttt{three.js} noch wenig Erfahrung hatte.
 Die fehlende Zeit habe ich bei der Dokumentation wieder eingespart.
 
 \medskip
 \noindent
+\rowcolors{2}{white}{tabzeile}
 \begin{tabularx}{\textwidth}{L{0.25} | L{1.75} | L{1.0}}
-  \textbf{Nr.} & \textbf{Muss-Kriterium} & \textbf{Ergebnis} \\
+  \rowcolor{tabkopf} \tk{Nr.} & \tk{Muss-Kriterium} & \tk{Ergebnis} \\
   \hline
-  M1 & Repositories werden automatisch geladen und aktualisiert & erfüllt (T1) \\
+  M1 & Repositories werden automatisch geladen und aktualisiert & \textcolor{gut}{erfüllt} (T1) \\
    \hline
-  M2 & Einheitliche \texttt{graph-data.json} mit gültigen IDs & teilweise, ungültige Verweise aus READMEs (T2) \\
+  M2 & Einheitliche \texttt{graph-data.json} mit gültigen IDs & \textcolor{mittel}{teilweise}, ungültige Verweise aus READMEs (T2) \\
    \hline
-  M3 & Anzahl in JSON und Neo4j stimmt überein & Knoten ja, 7 Kanten verworfen (T3) \\
+  M3 & Anzahl in JSON und Neo4j stimmt überein & \textcolor{mittel}{teilweise}: Knoten ja, 7 Kanten verworfen (T3) \\
    \hline
-  M4 & API liefert alle Daten, ungültige IDs werden abgefangen & erfüllt, 500er nachträglich behoben (T4--T5) \\
+  M4 & API liefert alle Daten, ungültige IDs werden abgefangen & \textcolor{gut}{erfüllt}, 500er nachträglich behoben (T4--T5) \\
    \hline
-  M5 & Frontend zeigt Graph, Liste, Filter und Detailansicht & erfüllt (T6--T8) \\
+  M5 & Frontend zeigt Graph, Liste, Filter und Detailansicht & \textcolor{gut}{erfüllt} (T6--T8) \\
    \hline
 \end{tabularx}
 
+\medskip
+Bei M2 und M3 stehen in einigen \texttt{depends\_on}-Einträgen der Repositories Keywords statt UUIDs, Tippfehler oder IDs von Repositories, die es nicht gibt.
+Für diese Verweise gibt es in Neo4j keinen passenden Knoten. Der Import sucht beide Challenges einer Kante mit \texttt{MATCH} und legt die Kante nur an, wenn beide existieren. Deshalb wurden 7 Kanten verworfen.
+Die Konsole meldet das nicht, aufgefallen ist es erst beim Vergleich der Anzahl in Test T3.
+Gelöst wird das an der Quelle: Die fehlerhaften Einträge werden in den Repositories über Issues und Pull Requests korrigiert, einen Teil habe ich außerhalb des Projektzeitraums schon behoben.
+Zusätzlich soll die Pipeline ungültige Verweise künftig selbst erkennen und melden (siehe Ausblick).
 
 \subsection{Wirtschaftlichkeit}
 
@@ -52,14 +71,16 @@ Die Kosten sind wie geplant angefallen (siehe 2.4). Ob die 10\,\% Einsparung err
 Das Projekt habe ich im geplanten Rahmen von 80 Stunden abgeschlossen, und die Muss-Kriterien aus dem Antrag sind umgesetzt. Bei M2 und M3 bleiben Abweichungen, die an fehlerhaften Einträgen in den Repositories liegen und nicht am Import.
 Für mich war fast alles komplettes Neuland, außer Sachen wie der Navbar, dem Logo oder dem Menü.
 Gut lief die Umsetzung der API mit den Queries, in die Typisierung mit Pydantic musste ich mich aber erst reinfuchsen. Schwierig waren die Graphansicht mit der Physik, die richtige Positionierung des Canvas und die Pointer-Listener richtig zu setzen, und allgemein die Fehlersuche.
-Gelernt habe ich einiges, auch wenn ich es noch mehr verinnerlichen muss, aber das kommt mit der Zeit.
+Gelernt habe ich einiges, auch wenn ich es noch mehr verinnerlichen muss.
 Nach dem Projekt ist mir aufgefallen, dass in der API die Kantenrichtung an einer Stelle vertauscht war. Daraus habe ich gelernt, die Richtung einer Beziehung einmal festzulegen und überall gleich zu verwenden.
 Beim Nachtest habe ich gemerkt, dass ich jeden Endpunkt einzeln testen muss, weil ein Ersatzweg im Frontend einen Fehler verdecken kann.
 
 \subsection{Ausblick}
+\label{sec:ausblick}
 
 \begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
-  \item \textbf{Keycloak und Deployment:} Das Login mit \texttt{localStorage} ist nur für die Präsentation, die sichere Anmeldung übernimmt das Unternehmen. Den Serverbetrieb habe ich in einer Linux-VM vorbereitet.
-  \item \textbf{Daten und Validierung:} Die fehlerhaften \texttt{depends\_on}-Einträge passt der Betrieb an. Der Export soll die IDs auf das UUID-Format prüfen und der Import die verworfenen Kanten melden.
+  \item \textbf{Wünsche des Ansprechpartners:} Damit er STEMgraph direkt im Betrieb nutzen kann, wünscht sich mein Ansprechpartner als nächste Schritte das Server-Deployment und die Anmeldung mit Keycloak. Beides gehört nicht zum Projektumfang aus dem Antrag. Die ebenfalls gewünschte Keyword-Seite habe ich nach Projektabschluss umgesetzt.
+  \item \textbf{Keycloak und Deployment:} Das Login mit \texttt{localStorage} ist nur eine Demo für die Projektpräsentation in der Abschlussprüfung, die sichere Anmeldung übernimmt das Unternehmen. Den Serverbetrieb habe ich in einer Linux-VM vorbereitet.
+  \item \textbf{Daten und Validierung:} Die fehlerhaften \texttt{depends\_on}-Einträge passt der Betrieb an. Der Export soll die IDs auf das UUID-Format prüfen und ungültige Verweise mit Grund in der Konsole ausgeben, der Import soll die verworfenen Kanten melden.
   \item \textbf{Mobile Ansicht:} Auf dem Handy verdeckt die Suchleiste das Menü.
 \end{itemize}

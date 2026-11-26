@@ -9,8 +9,9 @@
 
 \medskip
 \noindent
+\rowcolors{2}{white}{tabzeile}
 \begin{tabularx}{\textwidth}{L{0.2} | L{1.8}}
-  \textbf{Nr.} & \textbf{Musskriterien} \\
+  \rowcolor{tabkopf} \tk{Nr.} & \tk{Musskriterien} \\
   \hline
   M1 & Alle Challenge-Repositories werden automatisch geladen und aktualisiert. \\
   M2 & Die Metadaten liegen in einer einheitlichen \texttt{graph-data.json}, jede Kante zeigt auf eine gültige ID. \\
@@ -18,12 +19,12 @@
   M4 & Die API liefert Graph-, Listen-, Keyword- und Detaildaten, ungültige IDs werden abgefangen. \\
   M5 & Das Frontend zeigt Graph, Liste, Keyword-Filter und Detailansicht mit den API-Daten. \\
   \hline
-  \textbf{Nr.} & \textbf{Wunschkriterien} \\
+  \rowcolor{tabkopf} \tk{Nr.} & \tk{Wunschkriterien} \\
   \hline
   W1 & Eigene Keyword-Seite mit Übersicht aller Keywords (im Projekt nicht umgesetzt, siehe Soll-Ist-Vergleich). \\
   W2 & Startseite mit einer 3D-Ansicht aller Challenges als Kugel (Sphere). \\
   \hline
-  \textbf{Nr.} & \textbf{Abgrenzungskriterien} \\
+  \rowcolor{tabkopf} \tk{Nr.} & \tk{Abgrenzungskriterien} \\
   \hline
   A1 & Keine Erstellung oder Pflege der Lerninhalte und Challenges. \\
   A2 & Keine Benutzerverwaltung mit Login und Registrierung, keine Anbindung an Keycloak. \\
@@ -36,7 +37,7 @@
 
 \begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
   \item \textbf{Anwendungsbereich:} Einarbeitung neuer Mitarbeiter bei der Auto-Intern GmbH und Zugang für Studierende zu technischen Lerninhalten.
-  \item \textbf{Zielgruppen:} Nutzer (neue Mitarbeiter, Studierende) und Admins (Betreuer des Projekts).
+  \item \textbf{Zielgruppen:} Nutzer (neue Mitarbeiter, Studierende) und Admins (Ansprechpartner und Verantwortliche des Projekts).
   \item \textbf{Betriebsbedingungen:} Betrieb in Docker-Containern im internen Netz. Nach außen ist nur die API erreichbar.
 \end{itemize}
 
@@ -51,8 +52,9 @@
 \subsection*{4 Produktfunktionen}
 
 \noindent
+\rowcolors{2}{white}{tabzeile}
 \begin{tabularx}{\textwidth}{L{0.25} | L{1.75}}
-  \textbf{Nr.} & \textbf{Funktion} \\
+  \rowcolor{tabkopf} \tk{Nr.} & \tk{Funktion} \\
   \hline
   /F10/ & Alle Challenge-Repositories klonen bzw. aktualisieren (\texttt{get\_all\_challenges.sh}). \\
     \hline

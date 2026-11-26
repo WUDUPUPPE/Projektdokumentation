@@ -15,6 +15,14 @@
 \usepackage{setspace}
 \usepackage{tabularx}
 \usepackage{array} 
+\usepackage[table]{xcolor} % farbige Tabellen
+\definecolor{tabkopf}{RGB}{52,58,94}    % Kopfzeile: dunkles Blaugrau
+\definecolor{tabzeile}{RGB}{240,241,248} % jede zweite Zeile
+\definecolor{tabsumme}{RGB}{218,221,235} % Gesamt-Zeile
+\definecolor{gut}{RGB}{30,130,76}
+\definecolor{mittel}{RGB}{200,110,0}
+\definecolor{schlecht}{RGB}{185,40,40}
+\newcommand{\tk}[1]{\textcolor{white}{\textbf{#1}}} % Text in der Kopfzeile
 \usepackage{enumitem}
 \usepackage{float}
 \usepackage{caption}
@@ -68,7 +76,7 @@ API-gestützte Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern
 \vspace{1cm}
 {\Large Abgabedatum:} \\
 \vspace{0.4cm}
-{\large Essen, den TT.MM.JJJJ} \\
+{\large Essen, den 30.11.2026} \\
 \vspace{2cm}
 
 % Projekttitel
@@ -77,7 +85,9 @@ API-gestützte Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern
 {\LARGE \textbf{STEMgraph}} \\ 
 \vspace{0.5cm}
 {\Large {Entwicklung einer API-gestützten Webanwendung zur Visualisierung von Abhängigkeiten zwischen Lern-Repositories}} \\
-\vspace{2.5cm}
+\vspace{0.6cm}
+\includegraphics[height=3.2cm]{Bilder/screen_sphere.jpg} \\
+\vspace{0.6cm}
 
 % Persönliche Daten und Betriebe in drei Spalten
 \begin{tabular}{p{0.31\textwidth} | p{0.31\textwidth} | p{0.31\textwidth}}

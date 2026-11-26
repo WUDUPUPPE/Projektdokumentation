@@ -11,9 +11,9 @@ Die Lerninhalte bilden dafür die Grundlage der Einarbeitung.
 Zusätzlich sollen sie Studierenden einen übersichtlichen Zugang zu technischen Themen geben und die Open-Source-Arbeit der Auto-Intern sichtbar machen.
 
 Das Projekt habe ich während meines Praktikums überwiegend im Homeoffice umgesetzt.
-Den Projektauftrag habe ich von meinem Betreuer Stephan Bökelmann erhalten.
+Den Projektauftrag habe ich von meinem Ansprechpartner Stephan Bökelmann erhalten.
 Ein formales Kick-Off-Meeting gab es nicht. Die technischen Vorgaben stammen aus unseren Abstimmungen während der Einarbeitung: Die Datenbank darf nur über die API erreichbar sein und keine offenen Ports haben, und die Verarbeitung der Repositories soll über Bash-Skripte laufen.
-Nach der Genehmigung des Antrags am 21.09.2026 habe ich am 22.09. die Anforderungen an Datenpipeline, API und Frontend noch einmal mit ihm abgestimmt.
+Nach der Genehmigung des Antrags habe ich die Anforderungen an Datenpipeline, API und Frontend noch einmal mit ihm abgestimmt.
 Zwischenstände und die Abnahme habe ich ebenfalls mit ihm besprochen.
 
 \subsection{IST-Analyse}
@@ -36,8 +36,8 @@ Gleichzeitig liegen die Informationen dadurch verteilt vor und können nicht zen
 Bei Projektbeginn waren die Challenge-Repositories mit ihren Lerninhalten und der JSON-Kommentarblock als Standard schon vorhanden und sind damit nicht Teil meiner Leistung.
 In einigen Repositories waren die \texttt{depends\_on}-Einträge fehlerhaft oder unvollständig, dort fehlen im Graphen also Abhängigkeiten.
 
-Eine Neo4j-Datenbankstruktur für STEMgraph gab es dagegen noch nicht. Im Antrag steht zwar „vorhandene Neo4j-Datenbankstruktur einbinden“, das Graphdatenmodell habe ich aber im Projekt aus den vorhandenen Repositories abgeleitet und in Neo4j aufgebaut. Beim Schreiben des Antrags bin ich davon ausgegangen, dass es die Struktur schon gibt. Wirklich festgelegt waren aber nur die Felder im JSON-Block, daraus habe ich die Benennung der Knoten, Eigenschaften und Kanten übernommen, was mir viel geholfen hat.
-Die Arbeit dafür ist im Zeitplan mit den Arbeitspaketen 3.2 und 5.1 schon eingeplant.
+Zu Beginn des Projekts habe ich die Struktur der JSON-Kommentarblöcke in den Repositories analysiert, um daraus das Graphdatenmodell zu entwerfen.
+Dabei habe ich geprüft, welche Daten wirklich gebraucht werden und wo es noch Probleme gibt, zum Beispiel bei den fehlerhaften \texttt{depends\_on}-Einträgen.
 
 \subsection{Problemstellung}
 
@@ -66,9 +66,10 @@ Tabelle~\ref{tab:muss} ist ein Auszug aus dem Pflichtenheft, das vollständige P
 \clearpage
 \begin{table}[H]
 \centering
+\rowcolors{2}{white}{tabzeile}
 \begin{tabularx}{\textwidth}{L{0.3} | L{2.2} | L{0.5}}
   \hline
-  \textbf{Nr.} & \textbf{Kriterium} & \textbf{Prüfung} \\
+  \rowcolor{tabkopf} \tk{Nr.} & \tk{Kriterium} & \tk{Prüfung} \\
   \hline
   M1 & Alle Challenge-Repositories werden automatisch geladen und aktualisiert & Testfall T1 \\
   \hline
@@ -85,7 +86,17 @@ Tabelle~\ref{tab:muss} ist ein Auszug aus dem Pflichtenheft, das vollständige P
 \label{tab:muss}
 \end{table}
 
+\subsection{Änderungen zum Projektantrag}
+\label{sec:aenderungen}
+
+Im Antrag steht „vorhandene Neo4j-Datenbankstruktur einbinden“. Eine Neo4j-Datenbankstruktur für STEMgraph gab es bei Projektbeginn aber noch nicht, beim Schreiben des Antrags bin ich davon ausgegangen, dass es sie schon gibt.
+Festgelegt waren nur die Felder im JSON-Kommentarblock. Daraus habe ich im Projekt das Graphdatenmodell abgeleitet, in Neo4j aufgebaut und die Benennung der Knoten, Eigenschaften und Kanten übernommen.
+Die Arbeit dafür ist im Zeitplan mit den Arbeitspaketen 3.2 und 5.1 schon eingeplant.
+
+Zusätzlich kam während der Umsetzung PostgreSQL als zweite Datenbank für die Beschreibungstexte und Assets der Challenges hinzu (siehe Abschnitt~\ref{sec:abweichung}).
+
 \subsection{Projektabgrenzung}
+\label{sec:abgrenzung}
 
 Nicht Bestandteil des Projekts sind laut Antrag:
 
@@ -101,9 +112,9 @@ Nicht Bestandteil des Projekts sind laut Antrag:
 Ebenfalls nicht Teil des Projekts sind:
 
 \begin{itemize}[itemsep=1pt, topsep=2pt, parsep=0pt, partopsep=2pt]
-    \item \textbf{Login und Registrierung:} Nach dem Projektzeitraum habe ich eine Willkommensseite und ein Login mit Registrierung auf Basis von \texttt{localStorage} gebaut, für die Präsentation und als Vorbereitung.
+    \item \textbf{Login und Registrierung:} Nach dem Projektzeitraum habe ich eine Willkommensseite und ein Login mit Registrierung auf Basis von \texttt{localStorage} gebaut, als Demo für die Projektpräsentation in der Abschlussprüfung und als Vorbereitung.
     Für den echten Betrieb ist das nicht sicher genug, die Anbindung an Keycloak übernimmt deshalb das Unternehmen selbst.
-    \item \textbf{Erweiterungen nach Projektabschluss (27.10.):}
+    \item \textbf{Erweiterungen nach Projektabschluss:}
     \begin{itemize}[itemsep=1pt, topsep=2pt]
         \item nur für Admins: die Oberfläche in der Website für den Scheduler, das sofortige Update (Instant Update) und den Update-Status, also was beim letzten Update aktualisiert wurde,
         \item für Nutzer und Admins: eine Statistik der Aufgaben (Admins sehen alles, was Nutzer sehen, und zusätzlich die Admin-Funktionen),
@@ -111,8 +122,5 @@ Ebenfalls nicht Teil des Projekts sind:
     \end{itemize}
     Die Admin-Endpunkte dafür habe ich im Projekt zusammen mit den anderen Endpunkten umgesetzt. Nur die Oberfläche in der Website habe ich aus Zeitgründen erst nach Projektabschluss fertiggestellt.
     \item \textbf{Korrektur fehlerhafter \texttt{depends\_on}-Einträge in den Repositories:} Diese habe ich außerhalb des Projektzeitraums über Issues, Forks und Pull Requests teilweise behoben.
-    Den Rest muss der Betrieb selbst anpassen, dafür fehlte bisher die Zeit.
     \item \textbf{Deployment auf einer VM:} Test in einer Linux-VM mit Ubuntu.
 \end{itemize}
-
-Vor Projektbeginn habe ich mich in Testprojekten in die Technologien eingearbeitet (Bash-Skripte, Neo4j mit Docker, FastAPI, Angular). Diese Testprojekte waren nicht Teil der Umsetzung.

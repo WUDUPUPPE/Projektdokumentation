@@ -6,8 +6,8 @@
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.65\textwidth]{Bilder/systemarchitektur.png}
-  \caption{Systemarchitektur von STEMgraph}
+  \includegraphics[width=\textwidth]{Bilder/verteilungsdiagramm.png}
+  \caption{Systemarchitektur von STEMgraph als UML-Verteilungsdiagramm}
 \end{figure}
 
 \subsection{Datenfluss}
@@ -15,8 +15,8 @@
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.7\textwidth]{Bilder/Datenfluss.png}
-  \caption{Datenfluss von den Repositories bis zum Frontend}
+  \includegraphics[width=0.62\textwidth]{Bilder/datenfluss_dfd.png}
+  \caption{Datenflussdiagramm (Notation nach DeMarco) von den Repositories bis zum Frontend}
 \end{figure}
 
 \clearpage
@@ -25,8 +25,8 @@
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{Bilder/aktivitaet.png}
-  \caption{Ablauf von den Repositories bis zum Import in Neo4j und PostgreSQL}
+  \includegraphics[width=0.36\textwidth]{Bilder/aktivitaet_uml.png}
+  \caption{UML-Aktivitätsdiagramm: Ablauf des Updates von den Repositories bis zum Import in PostgreSQL und Neo4j}
 \end{figure}
 
 \subsection{Use-Case-Diagramm}
@@ -34,18 +34,28 @@
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.69\textwidth]{Bilder/usecase.png}
+  \includegraphics[width=0.6\textwidth]{Bilder/usecase.png}
   \caption{Anwendungsfälle von Nutzer und Admin im Projektzeitraum}
 \end{figure}
 
 Im Projektzeitraum gab es noch kein Login. Die Admin-Ansicht wurde über ein Flag (\texttt{isAdmin}) im Frontend gesteuert.
 
+\subsection{Mockup der Oberfläche}
+\label{anh:mockup}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Bilder/mockup.png}
+  \caption{Mockup (Wireframe) der geplanten Ansichten: Startseite, Graph-, Listen- und Detailansicht}
+\end{figure}
+
 \subsection{Übersicht der API-Endpunkte}
 \label{anh:endpunkte}
 
 \noindent
+\rowcolors{2}{white}{tabzeile}
 \begin{tabularx}{\textwidth}{L{0.5} | L{1.4} | L{1.1}}
-  \textbf{Router} & \textbf{Endpunkt} & \textbf{Rückgabe (Pydantic)} \\
+  \rowcolor{tabkopf} \tk{Router} & \tk{Endpunkt} & \tk{Rückgabe (Pydantic)} \\
   \hline
   Graph & \texttt{GET /graph} & \texttt{GraphResponse} \\
         & \texttt{GET /graph/challenges/depends-on?id=} & \texttt{DependencyGraphResponse} \\
@@ -73,4 +83,4 @@ Im Projektzeitraum gab es noch kein Login. Die Admin-Ansicht wurde über ein Fla
 \end{tabularx}
 
 \medskip
-\small{* Die Admin-Endpunkte brauchen den Header \texttt{x-api-key}. Die Endpunkte habe ich im Projekt umgesetzt, die Admin-Oberfläche in der Website dazu erst nach Projektabschluss fertiggestellt (siehe Abschnitt 1.5).}
+\small{* Die Admin-Endpunkte brauchen den Header \texttt{x-api-key}. Die Endpunkte habe ich im Projekt umgesetzt, die Admin-Oberfläche in der Website dazu erst nach Projektabschluss fertiggestellt (siehe Abschnitt~\ref{sec:abgrenzung}).}

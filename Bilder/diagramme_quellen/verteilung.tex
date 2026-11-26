@@ -1,0 +1,66 @@
+\documentclass[border=6pt]{standalone}
+\input{common}
+\newcommand{\dd}{0.3}
+% 3D-Knoten (UML-Node): x1,y1 unten links; x2,y2 oben rechts; Füllung; Rand
+\newcommand{\knoten}[6]{%
+  \filldraw[fill=#5!85!black!20, draw=#6, line width=0.6pt] (#1,#4) -- ++(\dd,\dd) -- (#3+\dd,#4+\dd) -- (#3,#4) -- cycle;
+  \filldraw[fill=#5!85!black!30, draw=#6, line width=0.6pt] (#3,#2) -- ++(\dd,\dd) -- (#3+\dd,#4+\dd) -- (#3,#4) -- cycle;
+  \filldraw[fill=#5, draw=#6, line width=0.6pt] (#1,#2) rectangle (#3,#4);}
+% Artefakt mit Dokument-Symbol
+\newcommand{\artefakt}[6]{%
+  \filldraw[fill=white, draw=#5, line width=0.6pt] (#1,#2) rectangle (#3,#4);
+  \draw[draw=#5, line width=0.5pt] (#3-0.45,#4-0.12) -- ++(0.22,0) -- ++(0.1,-0.1) -- ++(0,-0.3) -- ++(-0.32,0) -- cycle;
+  \draw[draw=#5, line width=0.5pt] (#3-0.23,#4-0.12) -- ++(0,-0.1) -- ++(0.1,0);
+  \node[align=center, text=#6] at ({(#1+#3)/2},{(#2+#4)/2}) {\scriptsize «artifact»\\[-1pt]\small\textbf{\strut}};}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+
+% ---------- GitHub ----------
+\knoten{0}{7.0}{4.6}{9.6}{grauF}{grauR}
+\node[anchor=north west, align=left, text=grauT] at (0.15,9.5) {\scriptsize «device»\\\textbf{GitHub-Server}};
+\filldraw[fill=white, draw=grauR] (0.35,7.3) rectangle (4.25,8.45);
+\node[align=center, text=grauT] at (2.3,7.87) {\scriptsize «artifact»\\\textbf{Challenge-Repositories}};
+
+% ---------- Client ----------
+\knoten{0}{0}{4.6}{5.4}{lilaF}{lilaR}
+\node[anchor=north west, align=left, text=lilaT] at (0.15,5.3) {\scriptsize «device»\\\textbf{Client-Rechner}};
+\filldraw[fill=white, draw=lilaR, line width=0.6pt] (0.35,0.35) rectangle (4.25,4.1);
+\node[anchor=north west, align=left, text=lilaT] at (0.45,4.02) {\scriptsize «executionEnvironment»\\\textbf{Webbrowser}};
+\filldraw[fill=lilaF, draw=lilaR] (0.7,0.7) rectangle (3.9,2.3);
+\node[align=center, text=lilaT] at (2.3,1.5) {\scriptsize «artifact»\\\textbf{Angular-Frontend}};
+
+% ---------- Linux-Host ----------
+\knoten{6.4}{-0.6}{17.6}{9.9}{grauF}{grauR}
+\node[anchor=north east, align=right, text=grauT] at (17.5,9.8) {\scriptsize «device»\\\textbf{Linux-Host (Server/VM)}};
+% Docker Compose
+\filldraw[fill=white, draw=grauR, dashed, line width=0.6pt] (6.75,2.15) rectangle (17.25,8.75);
+\node[anchor=north east, align=right, text=grauT] at (17.15,8.7) {\scriptsize «executionEnvironment»\\\textbf{Docker Compose (Netz: backendnetwork)}};
+
+% stemgraph-api
+\knoten{7.1}{2.5}{11.6}{7.55}{lilaF}{lilaR}
+\node[anchor=north west, align=left, text=lilaT] at (7.2,7.45) {\scriptsize «executionEnvironment»\\\textbf{Container stemgraph-api}\\\scriptsize Port 8000 nach außen};
+\filldraw[fill=white, draw=lilaR] (7.4,4.6) rectangle (11.3,5.75);
+\node[align=center, text=lilaT] at (9.35,5.17) {\scriptsize «artifact»\\\textbf{FastAPI-App}};
+\filldraw[fill=white, draw=lilaR] (7.4,2.85) rectangle (11.3,4.2);
+\node[align=center, text=lilaT] at (9.35,3.52) {\scriptsize «artifact»\\\textbf{Pipeline-Skripte (.sh)}};
+
+% neo4j
+\knoten{13.0}{5.3}{16.7}{7.55}{gruenF}{gruenR}
+\node[align=center, text=gruenT] at (14.85,6.42) {\scriptsize «executionEnvironment»\\\textbf{Container neo4j}\\\scriptsize Neo4j 5.11, kein offener Port};
+% postgres
+\knoten{13.0}{2.5}{16.7}{4.75}{gruenF}{gruenR}
+\node[align=center, text=gruenT] at (14.85,3.62) {\scriptsize «executionEnvironment»\\\textbf{Container postgres}\\\scriptsize PostgreSQL 16, kein offener Port};
+
+% Volumes auf dem Host
+\filldraw[fill=white, draw=gruenR] (7.1,-0.3) rectangle (11.6,1.35);
+\node[align=center, text=gruenT] at (9.35,0.52) {\scriptsize «artifact»\\\textbf{challenges/, data/}\\\scriptsize Bind-Mounts};
+
+% ---------- Kommunikationspfade ----------
+\draw[linie, line width=0.7pt] (4.25,2.9) -- node[lbl, above, sloped, pos=0.4] {«HTTP» /api} node[lbl, below, sloped, pos=0.4] {Port 8000} (7.1,4.0);
+\draw[linie, line width=0.7pt] (11.9,6.4) -- node[lbl, above] {«Bolt»} (13.0,6.4);
+\draw[linie, line width=0.7pt] (11.9,3.6) -- node[lbl, above] {«SQL»} (13.0,3.6);
+\draw[linie, line width=0.7pt] (9.35,2.5) -- node[lbl, right] {Volume} (9.35,1.35);
+\draw[linie, line width=0.7pt] (8.0,7.85) |- node[lbl, above, pos=0.7] {«HTTPS» git clone, GitHub-API} (4.9,9.05);
+
+\end{tikzpicture}
+\end{document}

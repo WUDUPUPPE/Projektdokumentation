@@ -2,32 +2,30 @@
 
 \subsection{Vorgehensmodell}
 
-Als Vorgehensmodell habe ich ein Phasenmodell nach dem Wasserfallprinzip gewählt.
-Der Projektumfang war durch den Antrag fest vorgegeben, und ich habe das Projekt allein umgesetzt.
-Deshalb passten feste Phasen mit einer klaren Reihenfolge besser zu meinem Projekt.
-Ganz streng ließ sich das Modell aber nicht einhalten. Während der Umsetzung musste ich einzelne Endpunkte nachträglich anpassen, die ich im Entwurf nicht bedacht hatte. Diese Rückkopplungen habe ich jeweils in der laufenden Phase eingearbeitet und mit meinem Betreuer abgestimmt.
+Als Vorgehensmodell habe ich das erweiterte Wasserfallmodell mit Rücksprungmöglichkeiten gewählt, da der Projektumfang durch den Antrag fest vorgegeben war und ich das Projekt allein umgesetzt habe.
+Deshalb passten feste Phasen mit einer klaren Reihenfolge besser zu meinem Projekt als beispielsweise Scrum, da dies für ein Ein-Personen-Projekt mit nur 80 Stunden zu umfangreich ist.
 
 \subsection{Zeitplanung}
 
 Für das Projekt standen 80 Stunden zur Verfügung.
-Die Zeitplanung habe ich aus dem Antrag übernommen und in 9 Phasen mit 22 Arbeitspaketen aufgeteilt (Abbildung~\ref{fig:psp}).
-Die ausführliche Tabelle steht in Anhang~\ref{anh:zeitplan}.
+Die Zeitplanung habe ich in 9 Phasen mit 22 Arbeitspaketen aufgeteilt.
+Abbildung~\ref{fig:netzplan} zeigt den Netzplan mit dem geplanten Aufwand und den Abhängigkeiten der Phasen, das Projektende liegt bei 80 Stunden.
+Die ausführliche Tabelle steht in Anhang~\ref{anh:zeitplan}, der Projektstrukturplan in Anhang~\ref{anh:psp}.
+Abweichend vom Netzplan habe ich die Dokumentation parallel zu Frontend und Test geschrieben.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.44\textwidth]{Bilder/psp.png}
-  \caption{Projektstrukturplan mit Soll-Stunden}
-  \label{fig:psp}
+  \includegraphics[width=0.78\textwidth]{Bilder/netzplan.png}
+  \caption{Netzplan mit Soll-Zeiten in Stunden}
+  \label{fig:netzplan}
 \end{figure}
-
-Die Abhängigkeiten der Phasen zeigt der Netzplan in Anhang~\ref{anh:netzplan}. Dort sind die Phasen nacheinander mit ihrem geplanten Aufwand eingetragen, das Projektende liegt bei 80 Stunden.
-Tatsächlich habe ich die Dokumentation ab dem 13.10. parallel geschrieben, mit etwa einer Stunde pro Tag neben Frontend und Test. Den tatsächlichen Ablauf nach Arbeitstagen zeigt das Gantt-Diagramm in Anhang~\ref{anh:gantt}.
 
 \subsection{Ressourcenplanung}
 
 \noindent
+\rowcolors{2}{white}{tabzeile}
 \begin{tabularx}{\textwidth}{L{1.0} | L{1.2} | L{0.8}}
-  \textbf{Ressource} & \textbf{Einsatz} & \textbf{Herkunft} \\
+  \rowcolor{tabkopf} \tk{Ressource} & \tk{Einsatz} & \tk{Herkunft} \\
   \hline
   Laptop mit Linux & Entwicklung, Docker, Tests & vom Betrieb gestellt \\
   \hline
@@ -39,7 +37,7 @@ Tatsächlich habe ich die Dokumentation ab dem 13.10. parallel geschrieben, mit 
   \hline
   Neo4j 5.11 & Graphdatenbank & öffentlich, Datenmodell im Projekt entworfen \\
   \hline
-  PostgreSQL & Speicherung der README-Inhalte und Assets (Abweichung, siehe 3.5) & öffentlich \\
+  PostgreSQL & Speicherung der README-Inhalte und Assets (siehe Abschnitt~\ref{sec:aenderungen}) & öffentlich \\
   \hline
   Python 3.13, FastAPI, Pydantic, uvicorn & REST-API und Verarbeitung & öffentlich \\
   \hline
@@ -49,53 +47,35 @@ Tatsächlich habe ich die Dokumentation ab dem 13.10. parallel geschrieben, mit 
   \hline
   LaTeX, Makefile & Dokumentation & öffentlich \\
   \hline
-  Personal & Ich (80\,h), Projektbetreuer (5\,h) & -- \\
+  Personal & Ich (80\,h), Ansprechpartner als Projektleiter (5\,h) & -- \\
   \hline
 \end{tabularx}
 
 \subsection{Kostenplanung und Wirtschaftlichkeitsbetrachtung}
 
-\subsubsection{Tatsächliche Kosten}
+\subsubsection{Projektkosten}
 
-\noindent
-\begin{tabularx}{\textwidth}{L{1.2} | L{1.1} | L{0.7}}
-  \textbf{Posten} & \textbf{Berechnung} & \textbf{Kosten} \\
-  \hline
-  Personal Prüfling/Praktikant & 80\,h $\times$ 0\,€/h & 0\,€ \\
-  \hline
-  Personal Projektbetreuer & 5\,h $\times$ 30\,€/h & 150\,€ \\
-  \hline
-  Sachmittel (Hardware, Arbeitsplatz) & vom Betrieb gestellt & 0\,€ \\
-  \hline
-  Software & Open Source, kostenlos & 0\,€ \\
-  \hline
-  \textbf{Gesamt} & & \textbf{150\,€} \\
-\end{tabularx}
+Die Kosten setzen sich aus dem Stundenlohn eines Entwicklers und des Projektleiters sowie den Ressourcenkosten zusammen, in denen die Gemeinkosten (z.\,B. Strom und Arbeitsplatz) und die Hardwarekosten zusammengefasst sind.
+Dazu kommt die Projekt-Software, also die Software, die nur für dieses Projekt benötigt wurde. Da sie ausschließlich aus kostenfreier Open-Source-Software besteht, fallen hier keine Kosten an.
 
 \medskip
-\subsubsection{Kalkulatorische Kosten}
-
 \noindent
+\rowcolors{2}{white}{tabzeile}
 \begin{tabularx}{\textwidth}{L{1.2} | L{1.1} | L{0.7}}
-  \textbf{Posten} & \textbf{Berechnung} & \textbf{Kosten} \\
+  \rowcolor{tabkopf} \tk{Posten} & \tk{Berechnung} & \tk{Kosten} \\
   \hline
-  Personal Mitarbeiter & 80\,h $\times$ 26,87\,€/h & 2.149,60\,€ \\
+  Personal Entwickler & 80\,h $\times$ 26,87\,€/h & 2.149,60\,€ \\
   \hline
-  Personal Projektbetreuer & 5\,h $\times$ 30\,€/h & 150,00\,€ \\
+  Personal Projektleiter & 5\,h $\times$ 30\,€/h & 150,00\,€ \\
   \hline
-  Sachmittel (Laptop, Arbeitsplatz) & Pauschale & 385,00\,€ \\
+  Ressourcenkosten (Gemeinkosten, Laptop, Arbeitsplatz) & Pauschale & 385,00\,€ \\
   \hline
-  Software & Open Source, kostenlos & 0,00\,€ \\
+  Projekt-Software & Open Source, kostenlos & 0,00\,€ \\
   \hline
-  \textbf{Gesamt} & & \textbf{2.684,60\,€} \\
+  \rowcolor{tabsumme} \textbf{Gesamt} & & \textbf{2.684,60\,€} \\
 \end{tabularx}
 
-\medskip
-Da das Praktikum unbezahlt war und die Hardware vom Betrieb gestellt wurde, sind tatsächlich nur 150\,€ für die Betreuung angefallen.
-Um die Wirtschaftlichkeit realistisch zu bewerten, habe ich zusätzlich kalkulatorische Kosten angesetzt. Das sind die Kosten, die entstanden wären, wenn ein neuer Mitarbeiter für das Projekt eingestellt worden wäre.
-Den Stundensatz von 26,87\,€/h und die Pauschale von 385\,€ für Laptop und Arbeitsplatz hat mir mein Betreuer genannt.
-
-\subsubsection{Nutzen (Angaben des Betreuers)}
+\subsubsection{Nutzen (Angaben des Ansprechpartners)}
 
 \begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
     \item Onboarding über alle drei Abteilungen (Embedded, Server Backend, User Frontends): 3 Monate $\times$ 160\,h = 480\,h
@@ -105,11 +85,7 @@ Den Stundensatz von 26,87\,€/h und die Pauschale von 385\,€ für Laptop und 
 
 \subsubsection{Amortisation}
 
-\begin{itemize}[itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=3pt]
-    \item Tatsächliche Kosten: 150\,€ $\div$ 1.289,76\,€ $\approx$ 0,12. Die Kosten sind direkt schon amortisiert da ich es übernommen habe.
-    \item Kalkulatorische Kosten: 2.684,60\,€ $\div$ 1.289,76\,€ $\approx$ 2,08. Das Projekt hat sich damit im Laufe des dritten neuen Mitarbeiters amortisiert.
-\end{itemize}
-
+2.684,60\,€ $\div$ 1.289,76\,€ $\approx$ 2,08. Das Projekt hat sich damit im Laufe des dritten neuen Mitarbeiters amortisiert (Amortisationsdiagramm in Anhang~\ref{anh:amortisation}).
 Die 10\,\% sind eine Zielvorgabe und noch kein gemessenes Ergebnis.
 
 \subsubsection{Qualitativer Nutzen}
@@ -128,6 +104,6 @@ Die 10\,\% sind eine Zielvorgabe und noch kein gemessenes Ergebnis.
     \item jeden API-Endpunkt mit \texttt{curl} und über die FastAPI-Dokumentation (\texttt{/docs}) testen
     \item Datenmengen vergleichen: Repositories $\rightarrow$ JSON $\rightarrow$ Neo4j $\rightarrow$ API $\rightarrow$ Frontend
     \item Typisierung mit Pydantic (API) und TypeScript (Frontend)
-    \item Zwischenabstimmungen mit dem Betreuer, Abnahme am Ende
+    \item Zwischenabstimmungen mit dem Ansprechpartner, Abnahme am Ende
     \item Testkonzept: siehe Anhang~\ref{anh:testkonzept}
 \end{itemize}

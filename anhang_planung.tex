@@ -6,8 +6,9 @@
 
 \noindent
 {\small
+\rowcolors{2}{white}{tabzeile}
 \begin{tabularx}{\textwidth}{L{0.3} | L{2.3} | L{0.4}}
-  \textbf{Nr.} & \textbf{Phase/Arbeitspaket} & \textbf{Soll} \\
+  \rowcolor{tabkopf} \tk{Nr.} & \tk{Phase/Arbeitspaket} & \tk{Soll} \\
   \hline
   1 & \textbf{Analysephase} & \textbf{8\,h} \\
   1.1 & GitHub-Repositories, JSON-Kommentarblöcke und Neo4j-Struktur analysieren & 3\,h \\
@@ -51,26 +52,27 @@
   9 & \textbf{Dokumentation} & \textbf{12\,h} \\
   9.1 & Projektdokumentation, technische Unterlagen und Testprotokoll erstellen & 12\,h \\
   \hline
-  & \textbf{Gesamt} & \textbf{80\,h} \\
+  \rowcolor{tabsumme} & \textbf{Gesamt} & \textbf{80\,h} \\
   \hline
 \end{tabularx}
 }
 
 \clearpage
-\subsection{Netzplan}
-\label{anh:netzplan}
+\subsection{Projektstrukturplan}
+\label{anh:psp}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{Bilder/netzplan.png}
-  \caption{Netzplan mit Soll-Zeiten in Stunden}
+  \includegraphics[width=0.5\textwidth]{Bilder/psp.png}
+  \caption{Projektstrukturplan mit Soll-Stunden}
 \end{figure}
 
-\subsection{Gantt-Diagramm}
-\label{anh:gantt}
+\subsection{Amortisation}
+\label{anh:amortisation}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{Bilder/gantt-diagramm.png}
-  \caption{Gantt-Diagramm (Ist) vom 21.09. bis 26.10.2026}
+  \includegraphics[width=0.85\textwidth]{Bilder/amortisation.png}
+  \caption{Amortisation der Projektkosten über die Einsparung pro neuem Mitarbeiter}
+  \label{fig:amortisation}
 \end{figure}

@@ -7,55 +7,133 @@
   \hline
   \textbf{Datum} & 23.10.2026 \\
   \hline
-  \textbf{Teilnehmer} & Stephan Bökelmann (Projektbetreuer), Tejani Ken Awudu Mohammed (Prüfling) \\
+  \textbf{Teilnehmer} & Stephan Bökelmann (Ansprechpartner), Tejani Ken Awudu Mohammed (Prüfling) \\
   \hline
   \textbf{Vorgestellt} & Datenpipeline, Import in Neo4j und PostgreSQL, REST-API, Graph-, Listen- und Detailansicht \\
   \hline
   \textbf{Übergeben} & Repositories \texttt{STEMgraph-API} und \texttt{STEMgraph-Website}, README mit Startanleitung, Admin-Dokumentation (Anhang~\ref{anh:admin}) \\
   \hline
-  \textbf{Ergebnis} & Abgenommen mit offenen Punkten. Besonders gut fand der Betreuer die Startseite und die README in der Detailansicht. \\
+  \textbf{Ergebnis} & Ohne Beanstandungen abgenommen. Besonders gut fand der Ansprechpartner die Startseite und die README in der Detailansicht. \\
   \hline
-  \textbf{Offene Punkte} & Server-Deployment, Anmeldung mit Keycloak, Keyword-Seite \\
+  \textbf{Wünsche für die Weiterentwicklung} & Server-Deployment, Anmeldung mit Keycloak, eigene Keyword-Seite (außerhalb der Muss-Kriterien aus dem Antrag) \\
 \end{tabularx}
 
 \vspace{1.5cm}
 \noindent
+\rowcolors{1}{white}{white} % keine Zebra-Streifen bei den Unterschriften
 \begin{tabular}{p{0.45\textwidth} p{0.45\textwidth}}
   \rule{0.4\textwidth}{0.4pt} & \rule{0.4\textwidth}{0.4pt} \\
-  Stephan Bökelmann, Projektbetreuer & Tejani Ken Awudu Mohammed, Prüfling \\
+  Stephan Bökelmann, Ansprechpartner & Tejani Ken Awudu Mohammed, Prüfling \\
 \end{tabular}
 
+\clearpage
 \section{Admin-Dokumentation}
 \label{anh:admin}
 
-\textbf{Voraussetzungen:} Linux mit Docker und Docker Compose, Git, eine \texttt{.env} mit den Zugangsdaten für Neo4j, PostgreSQL und dem Admin-Token (\texttt{WRITE\_TOKEN}). Die ausführliche Anleitung steht in der \texttt{README.md} der API.
+Diese Anleitung beschreibt, wie ein Admin STEMgraph startet, mit Daten befüllt, prüft und bei Problemen vorgeht. Die ausführliche Fassung steht in der \texttt{README.md} der API.
 
-\textbf{API und Datenbanken starten} (im Ordner \texttt{STEMgraph-API}):
+\subsection{Voraussetzungen}
 
+\begin{enumerate}[itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item Linux mit Docker und Docker Compose, Git sowie Node.js mit \texttt{npm} für das Frontend.
+  \item Die Ordner \texttt{challenges/} und \texttt{data/} liegen neben dem Ordner \texttt{STEMgraph-API} und werden vorher selbst angelegt:
+\begin{verbatim}
+STEMgraph/
+|-- STEMgraph-API/   (Repository der API)
+|-- challenges/      (hier landen die Challenge-Repositories)
+`-- data/            (graph-data.json und Statistiken)
+\end{verbatim}
+  \item Eine \texttt{.env} im Ordner \texttt{STEMgraph-API} mit den Zugangsdaten für Neo4j (Passwort mindestens 8 Zeichen), PostgreSQL und dem Admin-Token \texttt{WRITE\_TOKEN}.
+\end{enumerate}
+
+\subsection{API und Datenbanken starten}
+
+\begin{enumerate}[itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item In den Ordner \texttt{STEMgraph-API} wechseln.
+  \item Container bauen und starten, danach den Status prüfen:
 \begin{verbatim}
 docker compose up -d --build
 docker compose ps              # alle drei Container müssen "Up" zeigen
 \end{verbatim}
+\end{enumerate}
 
-\textbf{Prüfen, ob alles läuft:}
+\subsection{Funktion prüfen}
 
 \begin{verbatim}
 curl http://localhost:8000/healthcheck     # erwartet "status":"ok"
 curl http://localhost:8000/databasecheck   # erwartet "status":"online"
 \end{verbatim}
 
-\textbf{Daten laden bzw. aktualisieren:} Nach dem ersten Start sind die Datenbanken leer. Das Update klont bzw. aktualisiert alle Challenges und lädt sie in Neo4j und PostgreSQL:
+\subsection{Daten laden und aktualisieren}
+\label{anh:update}
 
+Nach dem ersten Start sind die Datenbanken leer. Das Update holt alle Challenges von GitHub und lädt sie in PostgreSQL und Neo4j:
+
+\begin{enumerate}[itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item Update starten (der Token ist der \texttt{WRITE\_TOKEN} aus der \texttt{.env}):
 \begin{verbatim}
 curl -X POST http://localhost:8000/admin/update-challenges \
      -H "x-api-key: <WRITE_TOKEN>"
 \end{verbatim}
+  \item Fortschritt prüfen, bis der Status \texttt{ok} ist (\texttt{running} = läuft noch, \texttt{failed} = Fehler, siehe Abschnitt~\ref{anh:fehler}):
+\begin{verbatim}
+curl http://localhost:8000/admin/update-status -H "x-api-key: <WRITE_TOKEN>"
+\end{verbatim}
+\end{enumerate}
 
-\textbf{Frontend starten} (im Ordner \texttt{STEMgraph-Website}):
+Das Update ruft nacheinander \texttt{get\_all\_challenges.sh}, \texttt{load\_postgres.sh}, \texttt{export\_graph\_data.sh} und \texttt{load\_neo4j.sh} auf (Ablauf in Anhang~\ref{anh:aktivitaet}).
+
+\subsection{Frontend starten}
+
+Im Ordner \texttt{STEMgraph-Website}:
 
 \begin{verbatim}
 npm ci
 npm start                      # danach http://localhost:4200 öffnen
 \end{verbatim}
 
+\subsection{Kontrolle im Frontend}
+\label{anh:bedienung}
+
+Nach dem Update zeigt das Frontend die Daten in den folgenden Ansichten. Die Screenshots sind beim Nachtest nach Projektabschluss entstanden. Der Login (oben rechts) und die Keyword-Seite sind Erweiterungen nach dem Projekt und nicht Teil der Projektleistung (siehe Abschnitt~\ref{sec:abgrenzung}).
+
+% Bild nur einbinden, wenn die Datei in Bilder/ liegt
+\newcommand{\screenshot}[3]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{Bilder/#1}{\includegraphics[width=#2\textwidth]{Bilder/#1}}{\fbox{\parbox{0.6\textwidth}{\centering Bild fehlt: \texttt{\detokenize{Bilder/#1}}}}}
+    \caption{#3}
+  \end{figure}}
+
+\screenshot{screen_sphere.jpg}{0.75}{Startseite mit der Sphere-Ansicht aller Challenges}
+\screenshot{screen_graph_tooltip.jpg}{0.75}{Graphansicht (Cluster) mit Tooltip einer Challenge, die meistgenutzte Ansicht}
+\screenshot{screen_carousel.jpg}{0.75}{Carousel: links die Voraussetzungen, rechts die darauf aufbauenden Challenges}
+\screenshot{screen_detail.jpg}{0.65}{Detailansicht mit README und Download der Dateien}
+\screenshot{screen_api_down.jpg}{0.5}{Statusanzeige in der Navbar für Admins bei gestoppter API (Test T6)}
+\screenshot{screen_keyword.jpg}{0.75}{Challenges zum Keyword \texttt{Linux} (Keyword-Seite, nach Projektabschluss)}
+\screenshot{screen_mobil.jpg}{0.3}{Mobile Ansicht (Test T8), die Suchleiste verdeckt das Menü}
+
+\subsection{Fehlerbehebung}
+\label{anh:fehler}
+
+\noindent
+\rowcolors{2}{white}{tabzeile}
+\begin{tabularx}{\textwidth}{L{0.8} | L{1.2}}
+  \rowcolor{tabkopf} \tk{Problem} & \tk{Ursache und Lösung} \\
+  \hline
+  Statusanzeige meldet \glqq API unreachable\grqq{} & API-Container läuft nicht: mit \texttt{docker compose ps} prüfen und mit \texttt{docker compose up -d} starten \\
+  \hline
+  \texttt{/databasecheck} meldet \texttt{offline} & Neo4j startet noch oder die Zugangsdaten in der \texttt{.env} stimmen nicht: \texttt{docker compose logs neo4j} zeigt den Grund \\
+  \hline
+  Graph und Liste sind leer & Die Datenbanken sind nach dem ersten Start leer: Update ausführen (Abschnitt~\ref{anh:update}) \\
+  \hline
+  Update-Status \texttt{failed} & \texttt{docker compose logs stemgraph-api} ansehen, häufig liegen \texttt{challenges/} und \texttt{data/} nicht neben dem Projektordner \\
+  \hline
+  GitHub meldet \texttt{rate limit} & Ohne Login erlaubt die GitHub-API 60 Anfragen pro Stunde: etwas warten und das Update erneut starten \\
+  \hline
+  CORS-Fehler im Frontend & Adresse des Frontends in \texttt{allow\_origins} in \texttt{app/main.py} ergänzen und die API neu bauen \\
+  \hline
+\end{tabularx}
+
+\medskip
 Die Datenbanken haben keine offenen Ports. Zum Debuggen ohne Docker können sie über eine \texttt{docker-compose.override.yml} freigegeben werden, das steht in Abschnitt 9 der README.
