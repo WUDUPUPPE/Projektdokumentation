@@ -6,7 +6,7 @@ LATEXMK = latexmk
 
 all: $(PDF)
 
-$(PDF): $(wildcard *.tex)
+$(PDF): $(wildcard *.tex) $(wildcard Bilder/*.png) $(wildcard Bilder/*.jpg)
 	$(LATEXMK) -pdf -interaction=nonstopmode -file-line-error $(TEX)
 
 clean:
