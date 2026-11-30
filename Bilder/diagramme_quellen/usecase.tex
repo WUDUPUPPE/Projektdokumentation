@@ -1,0 +1,116 @@
+\documentclass[border=8pt]{standalone}
+\input{common}
+\renewcommand{\ttdefault}{lmtt}
+\tikzset{
+  uc/.style={ellipse, draw=lilaR, fill=lilaF, text=lilaT, line width=0.7pt, minimum width=5.2cm, minimum height=1.45cm, align=center, inner sep=1.5pt, font=\large},
+  ucA/.style={uc, draw=gruenR, fill=gruenF, text=gruenT},
+  ucI/.style={uc, draw=grauR, fill=grauF, text=grauT},
+  rel/.style={-{Straight Barb[length=2.6mm]}, dashed, draw=linie, line width=0.7pt},
+  ass/.style={draw=linie, line width=0.7pt},
+  st/.style={font=\normalsize, text=linie, fill=white, inner sep=1.5pt, align=center},
+  notiz/.style={draw=grauR, fill=yellow!12, text=black!80, align=left, font=\normalsize, inner xsep=10pt, inner ysep=4pt, line width=0.5pt},
+  verb/.style={draw=grauR, dashed, line width=0.5pt},
+}
+% Akteur als Strichmännchen: Name, Position, Beschriftung
+\newcommand{\akteur}[3]{%
+  \begin{scope}[shift={#2}, line width=1pt, draw=black!85]
+    \draw (0,0.62) circle (0.28);
+    \draw (0,0.34) -- (0,-0.5) (-0.45,0.1) -- (0.45,0.1) (0,-0.5) -- (-0.35,-1.05) (0,-0.5) -- (0.35,-1.05);
+    \node[font=\large\bfseries, align=center, anchor=north] at (0,-1.15) {#3};
+    \coordinate (#1) at (0,0);
+  \end{scope}}
+% Anwendungsfall mit Extension Points: Name (Zeilen selbst fett), Extension Points
+\newcommand{\mitep}[2]{#1\\[-1pt]\rule{3.9cm}{0.4pt}\\[-2pt]{\normalsize\textit{extension points:}}\\[-2pt]{\normalsize #2}}
+% Notiz mit Bedingung und Extension Point: Name, Position, Bedingung, Extension Point
+% UML-Notiz mit umgeschlagener Ecke: Name, zusätzliche Optionen, Position, Text
+\newcommand{\notizbox}[4]{%
+  \node[notiz, draw=none, fill=none, text opacity=0, #2] (#1) at #3 {#4};
+  \filldraw[draw=grauR, fill=yellow!12, line width=0.5pt] (#1.south west) -- (#1.north west) -- ([xshift=-3mm]#1.north east) -- ([yshift=-3mm]#1.north east) -- (#1.south east) -- cycle;
+  \filldraw[draw=grauR, fill=yellow!35!grauF, line width=0.5pt] ([xshift=-3mm]#1.north east) -- ([xshift=-3mm,yshift=-3mm]#1.north east) -- ([yshift=-3mm]#1.north east) -- cycle;
+  \node[notiz, draw=none, fill=none] at (#1.center) {#4};}
+\newcommand{\bedingung}[4]{\notizbox{#1}{}{#2}{Condition: \{#3\}\\extension point: #4}}
+\begin{document}
+\begin{tikzpicture}
+
+% ---------- Systemgrenze (durchgezogen, Systemname im Reiter oben links) ----------
+\draw[black!85, line width=1pt] (2.6,-5.0) rectangle (31.3,24.2);
+\node[font=\LARGE\bfseries, text=black!85, anchor=south west, inner xsep=7pt, inner ysep=5pt] (sysname) at (2.6,24.2) {STEMgraph (Webanwendung und REST-API)};
+\draw[black!85, line width=1pt] (2.6,24.2) |- (sysname.north east) -- ([xshift=5mm]sysname.south east);
+
+% ---------- Akteure ----------
+\akteur{nutzer}{(0,15.6)}{Nutzer}
+\akteur{admin}{(0,1.0)}{Admin}
+\akteur{github}{(33.3,1.9)}{GitHub\\[-2pt]{\normalsize\normalfont «system»}}
+% Generalisierung: Admin ist ein spezieller Nutzer
+\draw[ass, -{Triangle[open, length=3.5mm, width=3.5mm]}] (0,1.9) -- (0,13.4);
+
+% ---------- Anwendungsfälle Nutzer ----------
+\node[uc] (u1) at (6.9,22.3) {\textbf{Startseite (Sphere)}\\[-2pt]\textbf{ansehen}};
+\node[uc] (u2) at (6.9,18.6) {\mitep{\textbf{Challenges im Graphen}\\[-2pt]\textbf{erkunden}}{Hover, Auswahl}};
+\node[uc] (u3) at (6.9,13.7) {\mitep{\textbf{Challenge suchen}}{Treffer gewählt}};
+\node[uc] (u4) at (6.9,9.6) {\mitep{\textbf{Challenge-Liste ansehen}}{Keyword gewählt}};
+
+\node[uc] (e1) at (18.6,21.9) {Tooltip mit Titel,\\[-2pt]Keywords und Auszug};
+\node[uc] (e2) at (18.6,16.1) {\mitep{\textbf{Details im Carousel}\\[-2pt]\textbf{ansehen}}{Open geklickt}};
+\node[uc] (e3) at (18.6,9.6) {Nach Keyword filtern};
+
+\node[uc] (e6) at (27.4,21.9) {Datei herunterladen};
+\node[uc] (e5) at (27.4,16.1) {\mitep{\textbf{README und Dateien}\\[-2pt]\textbf{ansehen}}{Datei gewählt}};
+\node[ucI] (i1) at (27.4,11.4) {Voraussetzungen und\\[-2pt]Nachfolger ermitteln};
+
+% ---------- Anwendungsfälle Admin ----------
+\node[ucA] (a1) at (6.9,6.4) {Autor und Erstellungs-\\[-2pt]datum sehen};
+\node[ucA] (a2) at (6.9,4.2) {API- und Datenbank-\\[-2pt]status prüfen};
+\node[ucA] (a3) at (6.9,1.0) {\textbf{Challenges}\\[-2pt]\textbf{aktualisieren (Update)}};
+\node[ucA] (a4) at (6.9,-1.6) {Update-Status abfragen};
+\node[ucA] (a5) at (6.9,-3.7) {Update-Zeitplan festlegen};
+
+\node[ucI] (i2) at (18.6,5.4) {API erreichbar prüfen\\[-2pt]{\normalsize (/healthcheck)}};
+\node[ucI] (i3) at (18.6,3.6) {Datenbank erreichbar\\[-2pt]prüfen {\normalsize (/databasecheck)}};
+\node[ucI] (i4) at (18.6,1.9) {Repositories laden};
+\node[ucI] (i5) at (18.6,0.2) {Inhalte in PostgreSQL\\[-2pt]speichern};
+\node[ucI] (i6) at (18.6,-1.5) {Graphdaten in Neo4j\\[-2pt]importieren};
+
+% ---------- Assoziationen ----------
+\foreach \u in {u1,u2,u3,u4} \draw[ass] (nutzer) ++(0.5,0) -- (\u.west);
+\foreach \u in {a1,a2,a3,a4,a5} \draw[ass] (admin) ++(0.5,0) -- (\u.west);
+\draw[ass] (github) ++(-0.5,0) -- (i4.east);
+
+% ---------- «extend»: Pfeil zeigt vom erweiternden auf den Basis-Anwendungsfall ----------
+\draw[rel] (e1.west) -- node[st, pos=0.55, below=2pt, sloped] (x1) {«extend»} (u2.north east);
+\draw[rel] ([yshift=2mm]e2.west) -- node[st, pos=0.5, below=1pt, sloped] (x2) {«extend»} (u2.east);
+\draw[rel] ([yshift=-2mm]e2.west) -- node[st, pos=0.5, above=1pt, sloped] (x3) {«extend»} (u3.east);
+\draw[rel] (e3.west) -- node[st, pos=0.5, below=1pt] (x4) {«extend»} (u4.east);
+\draw[rel] (e5.west) -- node[st, pos=0.5, below=1pt] (x5) {«extend»} (e2.east);
+\draw[rel] (e6.south) -- node[st, pos=0.5, right=1pt] (x6) {«extend»} (e5.north);
+
+% Notizen mit Bedingung und Extension Point, gestrichelt mit dem jeweiligen Pfeil verbunden
+\bedingung{n1}{(13.9,23.15)}{Maus über Challenge}{Hover}
+\draw[verb] (n1.south) -- ($(e1.west)!0.5!(u2.north east)$);
+\bedingung{n2}{(13.9,19.45)}{Challenge angeklickt}{Auswahl}
+\draw[verb] (n2.south) -- ($([yshift=2mm]e2.west)!0.42!(u2.east)$);
+\bedingung{n3}{(14.2,12.75)}{Treffer gewählt}{Treffer gewählt}
+\draw[verb] (n3.north) -- ($([yshift=-2mm]e2.west)!0.42!(u3.east)$);
+\bedingung{n4}{(13.8,10.9)}{Keyword gewählt}{Keyword gewählt}
+\draw[verb] (n4.south) -- ($(e3.west)!0.5!(u4.east)$);
+\bedingung{n5}{(23.0,18.0)}{Open geklickt}{Open geklickt}
+\draw[verb] (n5.south) -- ($(e5.west)!0.5!(e2.east)$);
+\bedingung{n6}{(23.4,19.9)}{Datei gewählt}{Datei gewählt}
+\draw[verb] (n6.east) -- ($(e6.south)!0.5!(e5.north)$);
+
+% ---------- «include»: Pfeil zeigt vom Basis- auf den eingebundenen Anwendungsfall ----------
+\draw[rel] (e2.south east) -- node[st, pos=0.5, above=1pt, sloped] {«include»} (i1.west);
+\draw[rel] (a2.east) -- node[st, pos=0.62, above=0pt, sloped] {«include»} (i2.west);
+\draw[rel] (a2.east) -- node[st, pos=0.62, below=0pt, sloped] {«include»} (i3.west);
+\draw[rel] (a3.east) -- node[st, pos=0.62, above=0pt, sloped] {«include»} (i4.west);
+\draw[rel] (a3.east) -- node[st, pos=0.62, fill=none] {} (i5.west);
+\node[st, fill=white] at ($(a3.east)!0.62!(i5.west)+(0,0.3)$) {«include»};
+\draw[rel] (a3.east) -- node[st, pos=0.62, below=0pt, sloped] {«include»} (i6.west);
+
+% ---------- Hinweis ----------
+\notizbox{h1}{anchor=west}{(24.3,6.9)}
+  {Im Projektzeitraum gab es noch kein\\Login. Die Admin-Ansicht wurde über\\ein Flag (\texttt{isAdmin}) gesteuert.\\Admin-Endpunkte brauchen den\\Header \texttt{x-api-key}.}
+\draw[verb] (h1.west) -- (a1.east);
+
+\end{tikzpicture}
+\end{document}

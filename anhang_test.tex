@@ -12,7 +12,8 @@
 \medskip
 \noindent
 \rowcolors{2}{white}{tabzeile}
-\begin{tabularx}{\textwidth}{L{0.4} | L{1.6} | L{1.3} | L{0.7}}
+{\small
+\begin{tabularx}{\textwidth}{L{0.3} | L{1.05} | L{1.05} | L{1.6}}
   \rowcolor{tabkopf} \tk{Nr.} & \tk{Testfall} & \tk{Erwartetes Ergebnis} & \tk{Ergebnis} \\
   \hline
   T1 & Update lädt alle Repositories & alle Repositories lokal vorhanden & bestanden: 7 neu geklont, Rest aktuell; 1 Repo nicht erreichbar, Warnung, Skript läuft weiter
@@ -21,14 +22,15 @@
   \\ \hline
   T3 & Anzahl Nodes/Edges in JSON und Neo4j vergleichen & gleiche Anzahl & teilweise: Knoten 181 = 181; Kanten 222 zu 215, die 7 ungültigen werden beim Import verworfen
   \\ \hline
-  T4 & \texttt{GET /graph} aufrufen & bestanden: HTTP 200, 181 Nodes / 215 Edges wie in Neo4j
+  T4 & \texttt{GET /graph} aufrufen & HTTP 200, gleiche Anzahl Nodes/Edges wie in Neo4j & bestanden: HTTP 200, 181 Nodes / 215 Edges wie in Neo4j
   \\ \hline
-  T5 & Endpunkt mit nicht existierender \texttt{id} (Negativtest) & nicht bestanden: \texttt{/content} lieferte 500; nach Fix 404 \glqq README not found\grqq{}
+  T5 & Endpunkt mit nicht existierender \texttt{id} (Negativtest) & HTTP 404 mit Fehlermeldung statt Serverfehler & nicht bestanden: \texttt{/content} lieferte 500; nach Fix 404 \glqq README not found\grqq{}
   \\ \hline
-  T6 & Frontend bei nicht erreichbarer API & bestanden: roter Status \glqq API unreachable\grqq{}, keine Daten, kein Absturz
+  T6 & Frontend bei nicht erreichbarer API & Statusanzeige meldet den Fehler, kein Absturz & bestanden: roter Status \glqq API unreachable\grqq{}, keine Daten, kein Absturz
   \\ \hline
-  T7 & Keyword-Filter, z.\,B. \texttt{linux} & bestanden nach Fix: 17 Challenges, \texttt{Linux} und \texttt{linux} werden zusammengefasst
+  T7 & Keyword-Filter, z.\,B. \texttt{linux} & nur Challenges mit dem gewählten Keyword werden angezeigt & bestanden nach Fix: 17 Challenges, \texttt{Linux} und \texttt{linux} werden zusammengefasst
   \\ \hline
-  T8 & Darstellung auf Mobil- und Desktopgröße & teilweise: Ansichten nutzbar, auf dem Handy verdeckt die Suchleiste das Menü
+  T8 & Darstellung auf Mobil- und Desktopgröße & alle Ansichten auf beiden Größen nutzbar & teilweise: Ansichten nutzbar, auf dem Handy verdeckt die Suchleiste das Menü
   \\ \hline
 \end{tabularx}
+}
